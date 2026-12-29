@@ -1,56 +1,361 @@
-
-<!doctype html><html><head><base target="_top"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html>
+<html lang="mr">
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="theme-color" content="#07111b">
+<title>JAGSONS SMART SITE™</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#f4f7fb;color:#16213e}header{background:linear-gradient(100deg,#072b57,#1257a6);color:#fff;padding:18px;position:sticky;top:0;z-index:10}.wrap{max-width:1250px;margin:auto;padding:14px}.nav{display:flex;gap:8px;overflow:auto;padding:8px 0}.nav button{white-space:nowrap;border:0;border-radius:10px;padding:10px 13px;background:#fff;font-weight:700}.page{display:none}.page.active{display:block}.card{background:#fff;border-radius:16px;padding:15px;margin-bottom:14px;box-shadow:0 4px 18px #0001}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}.row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}input,select,textarea{width:100%;padding:10px;border:1px solid #dbe2ec;border-radius:8px;margin:4px 0 9px}.btn{border:0;border-radius:9px;padding:11px 14px;background:#1257a6;color:#fff;font-weight:700}.green{background:#138a59}.orange{background:#ef7d00}.red{background:#c92a2a}.kpi b{font-size:28px;display:block}.ok{color:#087f5b;font-weight:700}.warn{color:#c92a2a;font-weight:700}.modal{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;z-index:99;padding:15px}.modalbox{background:white;border-radius:14px;padding:12px;width:min(620px,96vw)}video{width:100%;border-radius:12px;background:#111}.photo{width:100px;height:100px;object-fit:cover;border-radius:12px;background:#eee}label{font-size:12px;font-weight:700;color:#53627a}@media(max-width:720px){.row{grid-template-columns:1fr}.wrap{padding:8px}}
-</style></head><body>
-<header><b>JAGSONS BUILDCON LTD.</b><div>JAGSONS SMART SITE™ · PROJECT MASTER STABLE · ALL MODULES</div></header>
-<div class="wrap"><div class="nav" id="nav"></div>
-<section id="home" class="page active"><div class="card"><h2>Management Command Centre</h2><div id="who"></div><div class="grid" id="kpis"></div></div></section>
-<section id="projects" class="page"><div class="card"><h2>🏗 Project Master</h2>
-<input type="hidden" id="pId">
-<div class="row"><div><label>Project Name *</label><input id="pName" placeholder="Project Name"></div><div><label>Project Code *</label><input id="pCode" placeholder="JBL-PMC-001"></div><div><label>Client</label><input id="pClient" placeholder="PMC / PMRDA / Client"></div></div>
-<div class="row"><div><label>Department</label><input id="pDept" placeholder="Road / Building"></div><div><label>Tender No.</label><input id="pTender"></div><div><label>Work Order No.</label><input id="pWO"></div></div>
-<div class="row"><div><label>Contract Value ₹</label><input id="pValue" type="number" step="0.01"></div><div><label>Start Date</label><input id="pStart" type="date"></div><div><label>Completion Date</label><input id="pCompletion" type="date"></div></div>
-<div class="row"><div><label>Project Manager</label><input id="pPM"></div><div><label>Site Engineer</label><input id="pEngineer"></div><div><label>Project Type</label><select id="pType"><option>DBM</option><option>BC</option><option>WMM</option><option>GSB</option><option>RCC Road</option><option>Building</option><option>Bridge</option><option>Culvert</option><option>Drain</option><option>Paving Block</option><option>Milling</option><option>Mastic Asphalt</option><option>Thermoplastic</option><option>Road Furniture</option><option>Micro Surfacing</option><option>Other Civil Works</option></select></div></div>
-<div class="row"><div><label>Latitude</label><input id="pLat" type="number" step="0.000001"></div><div><label>Longitude</label><input id="pLng" type="number" step="0.000001"></div><div><label>Geofence Radius m</label><input id="pRadius" type="number" value="300"></div></div>
-<div class="row"><div><label>Physical Progress %</label><input id="pPhysical" type="number" min="0" max="100" value="0"></div><div><label>Financial Progress %</label><input id="pFinancial" type="number" min="0" max="100" value="0"></div><div><label>Status</label><select id="pStatus"><option>ACTIVE</option><option>ON HOLD</option><option>COMPLETED</option><option>CLOSED</option></select></div></div>
-<label>Location / Site Description</label><input id="pLocation" placeholder="Site address / road stretch">
-<button class="btn" onclick="siteGPS()">📍 Current GPS</button> <button class="btn green" onclick="saveProject()">💾 Save / Update</button> <button class="btn orange" onclick="clearProjectForm()">New / Clear</button>
-<div id="projectMsg"></div><div id="plist"></div></div></section>
-<section id="dpr" class="page"><div class="card"><h2>📋 Daily DPR</h2><div class="row"><input id="dDate" type="date"><select id="dProject"></select><input id="dWork" placeholder="Work / BOQ Item"></div><div class="row"><input id="dChFrom" placeholder="Chainage From (उदा. 0+000.0)"><input id="dChTo" placeholder="Chainage To (उदा. 0+500.0)"><button class="btn" type="button" onclick="show('chainage')">🛣️ मोजणी करा</button></div><div class="row"><input id="dL" type="number" step="0.1" placeholder="Length m"><input id="dW" type="number" step="0.01" placeholder="Width m"><input id="dT" type="number" step="1" placeholder="Thickness mm"></div><div class="row"><input id="dSkill" type="number" placeholder="Skilled"><input id="dUnskill" type="number" placeholder="Unskilled"><input id="dOps" type="number" placeholder="Operators"></div><div class="row"><input id="dMat" placeholder="Material"><input id="dMatQty" type="number" placeholder="Qty"><input id="dMatUnit" value="MT" placeholder="Unit"></div><textarea id="dRemarks" placeholder="Remarks"></textarea><button class="btn green" onclick="saveDPR()">Save DPR</button><div id="dStatus"></div></div></section>
-<section id="attendance" class="page"><div class="card"><h2>👷 Staff Attendance</h2><div class="row"><select id="aProject"></select><input id="aName" placeholder="Staff Name"><input id="aDesig" placeholder="Designation"></div><div class="row"><select id="aStatus"><option>Present</option><option>Absent</option></select><select id="aPunch"><option>IN</option><option>OUT</option></select><input id="aMobile" placeholder="Mobile"></div><button class="btn" onclick="openCamera()">📷 Live Camera</button> <button class="btn" onclick="getGPS()">📍 GPS</button><div><img id="aPhoto" class="photo"></div><div id="aMsg"></div><button class="btn green" onclick="saveAttendance()">Save Attendance</button></div></section>
-<section id="material" class="page"><div class="card"><h2>📦 Material</h2><div class="row"><input id="mDate" type="date"><select id="mProject"></select><select id="mType"><option>INWARD</option><option>CONSUMPTION</option><option>OUTWARD</option><option>TRANSFER</option><option>RETURN</option><option>WASTAGE</option></select></div><div class="row"><input id="mName" placeholder="Material"><input id="mQty" type="number" placeholder="Qty"><input id="mUnit" value="MT" placeholder="Unit"></div><div class="row"><input id="mSupplier" placeholder="Supplier"><input id="mVehicle" placeholder="Vehicle"><input id="mChallan" placeholder="Challan"></div><button class="btn green" onclick="saveMaterial()">Save Material</button></div></section>
-<section id="machinery" class="page"><div class="card"><h2>🚜 Machinery</h2><div class="row"><input id="mcDate" type="date"><select id="mcProject"></select><input id="mcMachine" placeholder="Machine"></div><div class="row"><input id="mcAsset" placeholder="Asset No"><input id="mcOperator" placeholder="Operator"><input id="mcDiesel" type="number" placeholder="Diesel L"></div><div class="row"><input id="mcStart" type="number" placeholder="Start Reading"><input id="mcEnd" type="number" placeholder="End Reading"><input id="mcWork" placeholder="Work Done"></div><button class="btn green" onclick="saveMachinery()">Save Machinery Log</button></div></section>
-<section id="vehicles" class="page"><div class="card"><h2>🚚 Vehicles</h2><div class="row"><input id="vDate" type="date"><select id="vProject"></select><input id="vNo" placeholder="Vehicle No"></div><div class="row"><input id="vDriver" placeholder="Driver"><input id="vStart" type="number" placeholder="Start KM"><input id="vEnd" type="number" placeholder="End KM"></div><div class="row"><input id="vDiesel" type="number" placeholder="Diesel L"><input id="vTrips" type="number" placeholder="Trips"><input id="vTo" placeholder="Destination"></div><button class="btn green" onclick="saveVehicle()">Save Vehicle Log</button></div></section>
-<section id="plant" class="page"><div class="card"><h2>🏭 Plant</h2><div class="row"><input id="plDate" type="date"><select id="plProject"></select><select id="plType"><option>ASPHALT</option><option>RMC</option></select></div><div class="row"><input id="plMix" placeholder="Mix / Grade"><input id="plQty" type="number" placeholder="Production Qty"><input id="plUnit" value="MT"></div><div class="row"><input id="plBitumen" type="number" placeholder="Bitumen"><input id="plLdo" type="number" placeholder="LDO"><input id="plDiesel" type="number" placeholder="Diesel"></div><button class="btn green" onclick="savePlant()">Save Plant Production</button></div></section>
-<section id="chainage" class="page"><div class="card"><h2>🛣️ रस्ता चेनेज मोजणी (0+000 → Stop)</h2><p style="font-size:12px;color:#53627a">साध्या मोबाईल GPS मध्ये ±5–15m फरक येऊ शकतो. अंतिम MB बिलासाठी टेप/मोजणी चाकाने खात्री करा.</p><div style="background:#0b2b5c;color:#fff;border-radius:14px;padding:16px;text-align:center;margin-bottom:10px"><div style="font-size:12px;opacity:.85">CURRENT CHAINAGE</div><div id="chHero" style="font-size:40px;font-weight:900;color:#fbbf24">0+000.0</div><div id="chSub" style="font-size:14px">0.000 km · 0.0 m</div></div><div class="row"><div><label>Start Chainage (m)</label><input id="chStartM" type="number" min="0" step="0.1" value="0" oninput="chRender()"></div><div><label>Manual Length / End (m)</label><input id="chManualM" type="number" min="0" step="0.1" placeholder="उदा. 500" oninput="chSetManual()"></div><div><label>Width (m) / Thickness (mm)</label><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px"><input id="chW" type="number" step="0.01" placeholder="रुंदी m"><input id="chT" type="number" step="1" placeholder="जाडी mm"></div></div></div><div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px"><button class="btn green" type="button" id="chBtnStart" onclick="chStartGps()">▶ Live GPS सुरू</button><button class="btn red" type="button" id="chBtnStop" onclick="chStopGps()" disabled>⏹ Stop</button><button class="btn" type="button" onclick="chReset()">↺ 0 करा</button><button class="btn orange" type="button" onclick="chSendToDPR()">📋 DPR मध्ये भरा</button><button class="btn" type="button" onclick="chSendToMB()">📐 MB मध्ये भरा</button><a class="btn" style="text-decoration:none;display:inline-flex;align-items:center" href="https://sadashivjagdale-jpg.github.io/jagsons-smart-site/road-chainage.html" target="_blank" rel="noopener">🌐 Full HTTPS Tool</a></div><div id="chMsg" style="font-size:13px"></div></div></section>
-<section id="measurement" class="page"><div class="card"><h2>📐 Measurement / MB</h2><div class="row"><input id="mbDate" type="date"><select id="mbProject"></select><input id="mbNo" placeholder="MB No"></div><div class="row"><input id="mbChFrom" placeholder="Chainage From (उदा. 0+000.0)"><input id="mbChTo" placeholder="Chainage To (उदा. 0+500.0)"><button class="btn" type="button" onclick="show('chainage')">🛣️ मोजणी करा</button></div><div class="row"><input id="mbBoq" placeholder="BOQ Item"><select id="mbType"><option>VOLUME</option><option>AREA</option><option>LENGTH</option><option>NOS</option></select><input id="mbUnit" value="Cum"></div><div class="row"><input id="mbL" type="number" step="0.1" placeholder="Length m"><input id="mbW" type="number" step="0.01" placeholder="Width m"><input id="mbH" type="number" step="0.001" placeholder="Height/Thick (m)"><input id="mbNos" type="number" value="1" placeholder="Nos"></div><textarea id="mbRemarks" placeholder="Description / Remarks"></textarea><button class="btn green" onclick="saveMeasurement()">Save Measurement</button><div id="mbMsg"></div></div></section>
-<section id="rabill" class="page"><div class="card"><h2>💰 RA Bill</h2><div class="row"><input id="raDate" type="date"><select id="raProject"></select><input id="raNo" placeholder="RA No"></div><div class="row"><input id="raBoq" placeholder="BOQ Item"><input id="raPrev" type="number" placeholder="Previous Qty"><input id="raCur" type="number" placeholder="Current Qty"></div><div class="row"><input id="raBoqQty" type="number" placeholder="BOQ Qty"><input id="raRate" type="number" placeholder="Rate"><input id="raRet" type="number" placeholder="Retention"></div><button class="btn green" onclick="saveRA()">Save RA Bill</button></div></section>
-<section id="purchase" class="page"><div class="card"><h2>🛒 Purchase</h2><div class="row"><input id="puDate" type="date"><select id="puProject"></select><select id="puStage"><option>REQUEST</option><option>REQUISITION</option><option>QUOTATION</option><option>APPROVAL</option><option>PO</option><option>GRN</option><option>INVOICE</option><option>PAYMENT</option></select></div><div class="row"><input id="puItem" placeholder="Material / Service"><input id="puQty" type="number" placeholder="Qty"><input id="puVendor" placeholder="Vendor"></div><div class="row"><input id="puAmount" type="number" placeholder="Amount"><input id="puStatus" value="PENDING" placeholder="Status"><input id="puPO" placeholder="PO Ref"></div><button class="btn green" onclick="savePurchase()">Save Purchase</button></div></section>
-<section id="quality" class="page"><div class="card"><h2>✅ Quality</h2><div class="row"><input id="qDate" type="date"><select id="qProject"></select><input id="qTest" placeholder="Test Type"></div><div class="row"><input id="qReq" placeholder="Required Value"><input id="qAct" placeholder="Actual Value"><select id="qResult"><option>PASS</option><option>FAIL</option></select></div><button class="btn green" onclick="saveQuality()">Save Quality Test</button></div></section>
-<section id="safety" class="page"><div class="card"><h2>⚠️ Safety</h2><div class="row"><input id="sDate" type="date"><select id="sProject"></select><select id="sType"><option>TOOLBOX TALK</option><option>PPE CHECK</option><option>ACCIDENT</option><option>NEAR MISS</option><option>UNSAFE CONDITION</option></select></div><textarea id="sDesc" placeholder="Description"></textarea><div class="row"><select id="sSeverity"><option>LOW</option><option>MEDIUM</option><option>HIGH</option><option>CRITICAL</option></select><input id="sAction" placeholder="Action Taken"><input id="sStatus" value="OPEN"></div><button class="btn green" onclick="saveSafety()">Save Safety Record</button></div></section>
-<section id="documents" class="page"><div class="card"><h2>📑 Documents</h2><div class="row"><input id="docDate" type="date"><select id="docProject"></select><select id="docType"><option>TENDER</option><option>WORK ORDER</option><option>BOQ</option><option>DRAWING</option><option>AGREEMENT</option><option>JMF</option><option>TEST REPORT</option><option>INVOICE</option><option>CHALLAN</option><option>RA BILL</option></select></div><div class="row"><input id="docNo" placeholder="Document No"><input id="docTitle" placeholder="Title"><input id="docUrl" placeholder="Drive/File URL"></div><button class="btn green" onclick="saveDocument()">Save Document</button></div></section>
-<section id="reports" class="page"><div class="card"><h2>📊 Reports / MIS</h2><p>Dashboard totals are live from Google Sheet. Use individual Sheet tabs for detailed filtered registers and exports. Next-level PDF/Excel formatted reports can be generated from these saved sheets.</p><button class="btn" onclick="refresh()">Refresh Dashboard</button></div></section>
-<section id="ai" class="page"><div class="card"><h2>🤖 JAGSONS AI</h2><p>AI command layer is reserved for authorized database queries. Current Apps Script edition keeps all operational data ready in Google Sheets for AI summaries.</p></div></section>
+:root{
+  --bg:#07111b;--panel:#0d1a27;--panel2:#102131;--line:#20384c;
+  --text:#eaf4fb;--muted:#8aa3b7;--blue:#42a5ff;--cyan:#4fe1d0;
+  --green:#54d38a;--red:#ff6b6b;--gold:#e9b75b;--orange:#f59e0b
+}
+*{box-sizing:border-box}
+body{
+  margin:0;font-family:Inter,"Segoe UI",Roboto,"Noto Sans Devanagari",Arial,sans-serif;color:var(--text);
+  background:
+    radial-gradient(circle at 12% 6%,#12466e66 0 18%,transparent 42%),
+    radial-gradient(circle at 88% 4%,#0d7a7740 0 16%,transparent 38%),
+    radial-gradient(circle at 50% 95%,#17325c44 0 20%,transparent 45%),
+    linear-gradient(180deg,#07111b,#091723 55%,#060f18);
+  min-height:100vh;-webkit-font-smoothing:antialiased
+}
+.topbar{
+  position:sticky;top:0;z-index:30;
+  background:#07111be0;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border-bottom:1px solid #1b364b;box-shadow:0 6px 24px #0006
+}
+.brand{max-width:1240px;margin:auto;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand-left{display:flex;align-items:center;gap:11px;min-width:0}
+.logo{
+  width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font-weight:900;font-size:15px;letter-spacing:.5px;
+  background:linear-gradient(135deg,var(--blue),var(--cyan));color:#04101a;box-shadow:0 0 18px #42a5ff44;flex-shrink:0
+}
+.brand b{display:block;font-size:15px;letter-spacing:.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand .subhdr{font-size:11px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ai-pill{
+  border:1px solid #2c5570;background:linear-gradient(135deg,#0c2132,#0e2d3b);color:#9be7ff;
+  padding:6px 10px;border-radius:999px;font-size:10px;font-weight:800;letter-spacing:.5px;white-space:nowrap;flex-shrink:0
+}
+.wrap{max-width:1240px;margin:auto;padding:12px}
+.nav{
+  display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;margin-bottom:4px;
+  scrollbar-width:none;-ms-overflow-style:none
+}
+.nav::-webkit-scrollbar{display:none}
+.nav button{
+  white-space:nowrap;border:1px solid #1d3a4f;border-radius:12px;padding:10px 14px;
+  background:linear-gradient(180deg,#0f2030ee,#0b1723ee);color:#b7cedf;
+  font-weight:800;font-size:12px;letter-spacing:.3px;cursor:pointer;
+  transition:all .18s ease;box-shadow:0 4px 12px #0003;flex-shrink:0
+}
+.nav button:hover{border-color:#3a7ca5;color:#fff;transform:translateY(-1px)}
+.nav button.active{
+  background:linear-gradient(135deg,#1a72b8,#0fa4a8);color:#fff;
+  border-color:#4fd4e8;box-shadow:0 6px 20px #1988d844
+}
+.page{display:none;animation:fadeIn .2s ease}
+.page.active{display:block}
+@keyframes fadeIn{from{opacity:.4;transform:translateY(4px)}to{opacity:1;transform:none}}
+.card{
+  background:linear-gradient(180deg,#0f1e2de0,#0b1722eb);
+  border:1px solid var(--line);border-radius:20px;padding:16px;margin-bottom:14px;
+  box-shadow:0 12px 34px #0005,inset 0 1px 0 #ffffff0d;backdrop-filter:blur(10px)
+}
+.card h2{margin:0 0 12px;font-size:18px;letter-spacing:.2px;display:flex;align-items:center;gap:8px;color:#f3faff}
+.hero{display:grid;grid-template-columns:1.5fr .85fr;gap:12px;margin-bottom:12px}
+.hero-sub{font-size:12px;color:var(--muted);margin:0 0 10px}
+.status-card{display:flex;flex-direction:column;justify-content:center;gap:6px}
+.live{display:flex;align-items:center;gap:8px;font-weight:800;font-size:12px;letter-spacing:.4px}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px var(--gold)}
+.dot.online{background:var(--green);box-shadow:0 0 12px var(--green)}
+.dot.err{background:var(--red);box-shadow:0 0 12px var(--red)}
+.clock{font-size:30px;font-weight:900;letter-spacing:-.5px;color:#fff;font-variant-numeric:tabular-nums}
+.date-txt{font-size:12px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:10px}
+.row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:4px}
+.kpi{
+  padding:14px;margin:0;border-radius:16px;
+  background:linear-gradient(160deg,#0c2132,#091622);border:1px solid #1e3d54;
+  box-shadow:0 6px 18px #0004,inset 0 1px 0 #ffffff0a
+}
+.kpi small{display:block;font-size:10px;font-weight:800;color:var(--muted);letter-spacing:.5px;text-transform:uppercase}
+.kpi b{display:block;font-size:28px;font-weight:900;margin-top:6px;color:#66e3d3;font-variant-numeric:tabular-nums}
+label{display:block;font-size:11px;font-weight:800;color:#8ea8bb;letter-spacing:.4px;text-transform:uppercase;margin:4px 0 3px}
+input,select,textarea{
+  width:100%;padding:11px 12px;border:1px solid #223e54;border-radius:12px;margin:2px 0 9px;
+  background:#071521;color:#eff8ff;font-size:14px;font-family:inherit;outline:none;transition:border .15s,box-shadow .15s
+}
+input::placeholder,textarea::placeholder{color:#5d788d}
+input:focus,select:focus,textarea:focus{border-color:#3ea8de;box-shadow:0 0 0 3px #2f9cd924;background:#081928}
+textarea{min-height:74px;resize:vertical}
+.btn{
+  border:1px solid #2a638e;border-radius:12px;padding:11px 15px;min-height:42px;
+  background:linear-gradient(135deg,#1976c4,#1257a6);color:#fff;font-weight:800;font-size:13px;
+  cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  box-shadow:0 6px 16px #0f5da838;transition:transform .12s,opacity .15s;text-decoration:none
+}
+.btn:hover:not(:disabled){opacity:.94;transform:translateY(-1px)}
+.btn:active:not(:disabled){transform:scale(.98)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.green{background:linear-gradient(135deg,#12a673,#0f7c58);border-color:#38d39f;box-shadow:0 6px 16px #12a67336}
+.orange{background:linear-gradient(135deg,#f59e0b,#d96b00);border-color:#fbbf24;box-shadow:0 6px 16px #f59e0b36}
+.red{background:linear-gradient(135deg,#e04444,#b91c1c);border-color:#ff7b7b;box-shadow:0 6px 16px #dc262636}
+.teal{background:linear-gradient(135deg,#0ea5a8,#0b7285);border-color:#4fe1d0;box-shadow:0 6px 16px #0ea5a836}
+.btn-bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.ok{display:inline-block;margin-top:8px;padding:7px 11px;border-radius:10px;background:#0e2e24;border:1px solid #2a7a5c;color:#66ebb2;font-weight:700;font-size:13px}
+.warn{display:inline-block;margin-top:8px;padding:7px 11px;border-radius:10px;background:#311618;border:1px solid #8a3137;color:#ff9494;font-weight:700;font-size:13px}
+.proj-card{
+  padding:14px;margin-top:10px;border-radius:16px;
+  background:linear-gradient(160deg,#0b1e2e,#081520);border:1px solid #1f3c52
+}
+.proj-card b{color:#fff;font-size:15px}
+.proj-card small{color:#9ab3c6;line-height:1.6}
+.ch-odo{
+  background:radial-gradient(circle at 50% 0%,#194c7a,#071422 72%);
+  border:1px solid #2d628a;border-radius:18px;padding:20px 14px;text-align:center;margin-bottom:12px;
+  box-shadow:inset 0 1px 0 #ffffff1a,0 10px 26px #0006
+}
+.ch-num{font-size:44px;font-weight:900;color:#fbbf24;text-shadow:0 0 22px #fbbf2444;font-variant-numeric:tabular-nums;line-height:1.05}
+.ch-sub{font-size:14px;color:#bde7ff;margin-top:6px;font-variant-numeric:tabular-nums}
+.who-pill{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;background:#10293d;border:1px solid #27506d;color:#b8e5ff;font-size:12px;font-weight:700;margin-bottom:10px}
+.modal{position:fixed;inset:0;background:#000c;backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;z-index:99;padding:15px}
+.modalbox{background:#0d1c2b;border:1px solid #284c66;border-radius:18px;padding:14px;width:min(620px,96vw)}
+video{width:100%;border-radius:12px;background:#060f18;margin-bottom:10px}
+.photo{width:104px;height:104px;object-fit:cover;border-radius:14px;background:#081725;border:1px solid #284c66;margin:8px 0}
+.empty-note{padding:18px;border-radius:14px;background:#0a1926;border:1px dashed #294c66;color:var(--muted);font-size:13px;text-align:center}
+@media(max-width:760px){
+  .hero{grid-template-columns:1fr}.row{grid-template-columns:1fr}.wrap{padding:9px}
+  .brand b{font-size:13px}.ai-pill{display:none}.card{padding:14px;border-radius:16px}
+  .ch-num{font-size:38px}.clock{font-size:26px}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-left">
+      <div class="logo">JBL</div>
+      <div style="min-width:0">
+        <b>JAGSONS BUILDCON LTD.</b>
+        <div class="subhdr">JAGSONS SMART SITE™ · PROJECT MASTER STABLE · ALL MODULES</div>
+      </div>
+    </div>
+    <div class="ai-pill">CLOUD • GPS • MB</div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="nav" id="nav"></div>
+
+  <section id="home" class="page active">
+    <div class="hero">
+      <div class="card" style="margin:0">
+        <h2>🚀 Management Command Centre</h2>
+        <p class="hero-sub">Projects, DPR, Road Chainage, Attendance, MB &amp; Billing — सर्व एकाच प्रीमियम डॅशबोर्डवर.</p>
+        <div id="who"><span class="who-pill">लोड होत आहे...</span></div>
+        <div class="grid" id="kpis">
+          <div class="empty-note" style="grid-column:1/-1">Google Sheet डेटा लोड होत आहे...</div>
+        </div>
+      </div>
+      <div class="card status-card" style="margin:0">
+        <div class="live"><span id="cloudDot" class="dot"></span><span id="cloudText">CONNECTING CLOUD...</span></div>
+        <div class="clock" id="liveClock">--:--</div>
+        <div class="date-txt" id="liveDate">--</div>
+        <div class="btn-bar" style="margin-top:10px">
+          <button class="btn teal" type="button" onclick="show('chainage')">🛣️ रस्ता चेनेज</button>
+          <button class="btn" type="button" onclick="refresh()">🔄 Refresh</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects" class="page"><div class="card"><h2>🏗 Project Master</h2>
+    <input type="hidden" id="pId">
+    <div class="row"><div><label>Project Name *</label><input id="pName" placeholder="Project Name"></div><div><label>Project Code *</label><input id="pCode" placeholder="JBL-PMC-001"></div><div><label>Client</label><input id="pClient" placeholder="PMC / PMRDA / Client"></div></div>
+    <div class="row"><div><label>Department</label><input id="pDept" placeholder="Road / Building"></div><div><label>Tender No.</label><input id="pTender"></div><div><label>Work Order No.</label><input id="pWO"></div></div>
+    <div class="row"><div><label>Contract Value ₹</label><input id="pValue" type="number" step="0.01"></div><div><label>Start Date</label><input id="pStart" type="date"></div><div><label>Completion Date</label><input id="pCompletion" type="date"></div></div>
+    <div class="row"><div><label>Project Manager</label><input id="pPM"></div><div><label>Site Engineer</label><input id="pEngineer"></div><div><label>Project Type</label><select id="pType"><option>DBM</option><option>BC</option><option>WMM</option><option>GSB</option><option>RCC Road</option><option>Building</option><option>Bridge</option><option>Culvert</option><option>Drain</option><option>Paving Block</option><option>Milling</option><option>Mastic Asphalt</option><option>Thermoplastic</option><option>Road Furniture</option><option>Micro Surfacing</option><option>Other Civil Works</option></select></div></div>
+    <div class="row"><div><label>Latitude</label><input id="pLat" type="number" step="0.000001"></div><div><label>Longitude</label><input id="pLng" type="number" step="0.000001"></div><div><label>Geofence Radius m</label><input id="pRadius" type="number" value="300"></div></div>
+    <div class="row"><div><label>Physical Progress %</label><input id="pPhysical" type="number" min="0" max="100" value="0"></div><div><label>Financial Progress %</label><input id="pFinancial" type="number" min="0" max="100" value="0"></div><div><label>Status</label><select id="pStatus"><option>ACTIVE</option><option>ON HOLD</option><option>COMPLETED</option><option>CLOSED</option></select></div></div>
+    <label>Location / Site Description</label><input id="pLocation" placeholder="Site address / road stretch">
+    <div class="btn-bar"><button class="btn" onclick="siteGPS()">📍 Current GPS</button><button class="btn green" onclick="saveProject()">💾 Save / Update</button><button class="btn orange" onclick="clearProjectForm()">New / Clear</button></div>
+    <div id="projectMsg"></div><div id="plist"></div>
+  </div></section>
+
+  <section id="dpr" class="page"><div class="card"><h2>📋 Daily DPR</h2>
+    <div class="row"><div><label>Date</label><input id="dDate" type="date"></div><div><label>Project</label><select id="dProject"></select></div><div><label>Work / BOQ Item</label><input id="dWork" placeholder="Work / BOQ Item"></div></div>
+    <div class="row"><div><label>Chainage From</label><input id="dChFrom" placeholder="उदा. 0+000.0"></div><div><label>Chainage To</label><input id="dChTo" placeholder="उदा. 0+500.0"></div><div style="display:flex;align-items:flex-end;padding-bottom:9px"><button class="btn teal" style="width:100%" type="button" onclick="show('chainage')">🛣️ मोजणी करा</button></div></div>
+    <div class="row"><div><label>Length (m)</label><input id="dL" type="number" step="0.1" placeholder="Length m"></div><div><label>Width (m)</label><input id="dW" type="number" step="0.01" placeholder="Width m"></div><div><label>Thickness (mm)</label><input id="dT" type="number" step="1" placeholder="Thickness mm"></div></div>
+    <div class="row"><div><label>Skilled</label><input id="dSkill" type="number" placeholder="Skilled"></div><div><label>Unskilled</label><input id="dUnskill" type="number" placeholder="Unskilled"></div><div><label>Operators</label><input id="dOps" type="number" placeholder="Operators"></div></div>
+    <div class="row"><div><label>Material</label><input id="dMat" placeholder="Material"></div><div><label>Qty</label><input id="dMatQty" type="number" placeholder="Qty"></div><div><label>Unit</label><input id="dMatUnit" value="MT" placeholder="Unit"></div></div>
+    <label>Remarks</label><textarea id="dRemarks" placeholder="Remarks"></textarea>
+    <button class="btn green" onclick="saveDPR()">💾 Save DPR</button><div id="dStatus"></div>
+  </div></section>
+
+  <section id="chainage" class="page"><div class="card"><h2>🛣️ रस्ता चेनेज मोजणी (0+000 → Stop)</h2>
+    <p class="hero-sub">साध्या मोबाईल GPS मध्ये ±5–15m फरक येऊ शकतो. अंतिम MB बिलासाठी टेप/मोजणी चाकाने खात्री करा.</p>
+    <div class="ch-odo">
+      <div style="font-size:11px;letter-spacing:.9px;color:#8cc8f2;font-weight:800">CURRENT CHAINAGE</div>
+      <div id="chHero" class="ch-num">0+000.0</div>
+      <div id="chSub" class="ch-sub">0.000 km · 0.0 m</div>
+    </div>
+    <div class="row">
+      <div><label>Start Chainage (m)</label><input id="chStartM" type="number" min="0" step="0.1" value="0" oninput="chRender()"></div>
+      <div><label>Manual Length / End (m)</label><input id="chManualM" type="number" min="0" step="0.1" placeholder="उदा. 500" oninput="chSetManual()"></div>
+      <div><label>Width (m) / Thickness (mm)</label><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><input id="chW" type="number" step="0.01" placeholder="रुंदी m"><input id="chT" type="number" step="1" placeholder="जाडी mm"></div></div>
+    </div>
+    <div class="btn-bar">
+      <button class="btn green" type="button" id="chBtnStart" onclick="chStartGps()">▶ Live GPS सुरू</button>
+      <button class="btn red" type="button" id="chBtnStop" onclick="chStopGps()" disabled>⏹ Stop</button>
+      <button class="btn" type="button" onclick="chReset()">↺ 0 करा</button>
+      <button class="btn orange" type="button" onclick="chSendToDPR()">📋 DPR मध्ये भरा</button>
+      <button class="btn teal" type="button" onclick="chSendToMB()">📐 MB मध्ये भरा</button>
+      <a class="btn" href="https://sadashivjagdale-jpg.github.io/jagsons-smart-site/road-chainage.html" target="_blank" rel="noopener">🌐 Full HTTPS Tool</a>
+    </div>
+    <div id="chMsg"></div>
+  </div></section>
+
+  <section id="attendance" class="page"><div class="card"><h2>👷 Staff Attendance</h2>
+    <div class="row"><div><label>Project</label><select id="aProject"></select></div><div><label>Staff Name</label><input id="aName" placeholder="Staff Name"></div><div><label>Designation</label><input id="aDesig" placeholder="Designation"></div></div>
+    <div class="row"><div><label>Status</label><select id="aStatus"><option>Present</option><option>Absent</option></select></div><div><label>Punch</label><select id="aPunch"><option>IN</option><option>OUT</option></select></div><div><label>Mobile</label><input id="aMobile" placeholder="Mobile"></div></div>
+    <div class="btn-bar"><button class="btn" onclick="openCamera()">📷 Live Camera</button><button class="btn teal" onclick="getGPS()">📍 GPS</button></div>
+    <div><img id="aPhoto" class="photo"></div><div id="aMsg"></div>
+    <button class="btn green" onclick="saveAttendance()">💾 Save Attendance</button>
+  </div></section>
+
+  <section id="material" class="page"><div class="card"><h2>📦 Material</h2>
+    <div class="row"><div><label>Date</label><input id="mDate" type="date"></div><div><label>Project</label><select id="mProject"></select></div><div><label>Type</label><select id="mType"><option>INWARD</option><option>CONSUMPTION</option><option>OUTWARD</option><option>TRANSFER</option><option>RETURN</option><option>WASTAGE</option></select></div></div>
+    <div class="row"><div><label>Material</label><input id="mName" placeholder="Material"></div><div><label>Qty</label><input id="mQty" type="number" placeholder="Qty"></div><div><label>Unit</label><input id="mUnit" value="MT" placeholder="Unit"></div></div>
+    <div class="row"><div><label>Supplier</label><input id="mSupplier" placeholder="Supplier"></div><div><label>Vehicle</label><input id="mVehicle" placeholder="Vehicle"></div><div><label>Challan</label><input id="mChallan" placeholder="Challan"></div></div>
+    <button class="btn green" onclick="saveMaterial()">💾 Save Material</button>
+  </div></section>
+
+  <section id="machinery" class="page"><div class="card"><h2>🚜 Machinery</h2>
+    <div class="row"><div><label>Date</label><input id="mcDate" type="date"></div><div><label>Project</label><select id="mcProject"></select></div><div><label>Machine</label><input id="mcMachine" placeholder="Machine"></div></div>
+    <div class="row"><div><label>Asset No</label><input id="mcAsset" placeholder="Asset No"></div><div><label>Operator</label><input id="mcOperator" placeholder="Operator"></div><div><label>Diesel L</label><input id="mcDiesel" type="number" placeholder="Diesel L"></div></div>
+    <div class="row"><div><label>Start Reading</label><input id="mcStart" type="number" placeholder="Start Reading"></div><div><label>End Reading</label><input id="mcEnd" type="number" placeholder="End Reading"></div><div><label>Work Done</label><input id="mcWork" placeholder="Work Done"></div></div>
+    <button class="btn green" onclick="saveMachinery()">💾 Save Machinery Log</button>
+  </div></section>
+
+  <section id="vehicles" class="page"><div class="card"><h2>🚚 Vehicles</h2>
+    <div class="row"><div><label>Date</label><input id="vDate" type="date"></div><div><label>Project</label><select id="vProject"></select></div><div><label>Vehicle No</label><input id="vNo" placeholder="Vehicle No"></div></div>
+    <div class="row"><div><label>Driver</label><input id="vDriver" placeholder="Driver"></div><div><label>Start KM</label><input id="vStart" type="number" placeholder="Start KM"></div><div><label>End KM</label><input id="vEnd" type="number" placeholder="End KM"></div></div>
+    <div class="row"><div><label>Diesel L</label><input id="vDiesel" type="number" placeholder="Diesel L"></div><div><label>Trips</label><input id="vTrips" type="number" placeholder="Trips"></div><div><label>Destination</label><input id="vTo" placeholder="Destination"></div></div>
+    <button class="btn green" onclick="saveVehicle()">💾 Save Vehicle Log</button>
+  </div></section>
+
+  <section id="plant" class="page"><div class="card"><h2>🏭 Plant</h2>
+    <div class="row"><div><label>Date</label><input id="plDate" type="date"></div><div><label>Project</label><select id="plProject"></select></div><div><label>Plant Type</label><select id="plType"><option>ASPHALT</option><option>RMC</option></select></div></div>
+    <div class="row"><div><label>Mix / Grade</label><input id="plMix" placeholder="Mix / Grade"></div><div><label>Production Qty</label><input id="plQty" type="number" placeholder="Production Qty"></div><div><label>Unit</label><input id="plUnit" value="MT"></div></div>
+    <div class="row"><div><label>Bitumen</label><input id="plBitumen" type="number" placeholder="Bitumen"></div><div><label>LDO</label><input id="plLdo" type="number" placeholder="LDO"></div><div><label>Diesel</label><input id="plDiesel" type="number" placeholder="Diesel"></div></div>
+    <button class="btn green" onclick="savePlant()">💾 Save Plant Production</button>
+  </div></section>
+
+  <section id="measurement" class="page"><div class="card"><h2>📐 Measurement / MB</h2>
+    <div class="row"><div><label>Date</label><input id="mbDate" type="date"></div><div><label>Project</label><select id="mbProject"></select></div><div><label>MB No</label><input id="mbNo" placeholder="MB No"></div></div>
+    <div class="row"><div><label>Chainage From</label><input id="mbChFrom" placeholder="उदा. 0+000.0"></div><div><label>Chainage To</label><input id="mbChTo" placeholder="उदा. 0+500.0"></div><div style="display:flex;align-items:flex-end;padding-bottom:9px"><button class="btn teal" style="width:100%" type="button" onclick="show('chainage')">🛣️ मोजणी करा</button></div></div>
+    <div class="row"><div><label>BOQ Item</label><input id="mbBoq" placeholder="BOQ Item"></div><div><label>Type</label><select id="mbType"><option>VOLUME</option><option>AREA</option><option>LENGTH</option><option>NOS</option></select></div><div><label>Unit</label><input id="mbUnit" value="Cum"></div></div>
+    <div class="row"><div><label>Length (m)</label><input id="mbL" type="number" step="0.1" placeholder="Length m"></div><div><label>Width (m)</label><input id="mbW" type="number" step="0.01" placeholder="Width m"></div><div><label>Height/Thick (m) &amp; Nos</label><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><input id="mbH" type="number" step="0.001" placeholder="Thick m"><input id="mbNos" type="number" value="1" placeholder="Nos"></div></div></div>
+    <label>Description / Remarks</label><textarea id="mbRemarks" placeholder="Description / Remarks"></textarea>
+    <button class="btn green" onclick="saveMeasurement()">💾 Save Measurement</button><div id="mbMsg"></div>
+  </div></section>
+
+  <section id="rabill" class="page"><div class="card"><h2>💰 RA Bill</h2>
+    <div class="row"><div><label>Date</label><input id="raDate" type="date"></div><div><label>Project</label><select id="raProject"></select></div><div><label>RA No</label><input id="raNo" placeholder="RA No"></div></div>
+    <div class="row"><div><label>BOQ Item</label><input id="raBoq" placeholder="BOQ Item"></div><div><label>Previous Qty</label><input id="raPrev" type="number" placeholder="Previous Qty"></div><div><label>Current Qty</label><input id="raCur" type="number" placeholder="Current Qty"></div></div>
+    <div class="row"><div><label>BOQ Qty</label><input id="raBoqQty" type="number" placeholder="BOQ Qty"></div><div><label>Rate</label><input id="raRate" type="number" placeholder="Rate"></div><div><label>Retention</label><input id="raRet" type="number" placeholder="Retention"></div></div>
+    <button class="btn green" onclick="saveRA()">💾 Save RA Bill</button>
+  </div></section>
+
+  <section id="purchase" class="page"><div class="card"><h2>🛒 Purchase</h2>
+    <div class="row"><div><label>Date</label><input id="puDate" type="date"></div><div><label>Project</label><select id="puProject"></select></div><div><label>Stage</label><select id="puStage"><option>REQUEST</option><option>REQUISITION</option><option>QUOTATION</option><option>APPROVAL</option><option>PO</option><option>GRN</option><option>INVOICE</option><option>PAYMENT</option></select></div></div>
+    <div class="row"><div><label>Material / Service</label><input id="puItem" placeholder="Material / Service"></div><div><label>Qty</label><input id="puQty" type="number" placeholder="Qty"></div><div><label>Vendor</label><input id="puVendor" placeholder="Vendor"></div></div>
+    <div class="row"><div><label>Amount</label><input id="puAmount" type="number" placeholder="Amount"></div><div><label>Status</label><input id="puStatus" value="PENDING" placeholder="Status"></div><div><label>PO Ref</label><input id="puPO" placeholder="PO Ref"></div></div>
+    <button class="btn green" onclick="savePurchase()">💾 Save Purchase</button>
+  </div></section>
+
+  <section id="quality" class="page"><div class="card"><h2>✅ Quality</h2>
+    <div class="row"><div><label>Date</label><input id="qDate" type="date"></div><div><label>Project</label><select id="qProject"></select></div><div><label>Test Type</label><input id="qTest" placeholder="Test Type"></div></div>
+    <div class="row"><div><label>Required Value</label><input id="qReq" placeholder="Required Value"></div><div><label>Actual Value</label><input id="qAct" placeholder="Actual Value"></div><div><label>Result</label><select id="qResult"><option>PASS</option><option>FAIL</option></select></div></div>
+    <button class="btn green" onclick="saveQuality()">💾 Save Quality Test</button>
+  </div></section>
+
+  <section id="safety" class="page"><div class="card"><h2>⚠️ Safety</h2>
+    <div class="row"><div><label>Date</label><input id="sDate" type="date"></div><div><label>Project</label><select id="sProject"></select></div><div><label>Type</label><select id="sType"><option>TOOLBOX TALK</option><option>PPE CHECK</option><option>ACCIDENT</option><option>NEAR MISS</option><option>UNSAFE CONDITION</option></select></div></div>
+    <label>Description</label><textarea id="sDesc" placeholder="Description"></textarea>
+    <div class="row"><div><label>Severity</label><select id="sSeverity"><option>LOW</option><option>MEDIUM</option><option>HIGH</option><option>CRITICAL</option></select></div><div><label>Action Taken</label><input id="sAction" placeholder="Action Taken"></div><div><label>Status</label><input id="sStatus" value="OPEN"></div></div>
+    <button class="btn green" onclick="saveSafety()">💾 Save Safety Record</button>
+  </div></section>
+
+  <section id="documents" class="page"><div class="card"><h2>📑 Documents</h2>
+    <div class="row"><div><label>Date</label><input id="docDate" type="date"></div><div><label>Project</label><select id="docProject"></select></div><div><label>Document Type</label><select id="docType"><option>TENDER</option><option>WORK ORDER</option><option>BOQ</option><option>DRAWING</option><option>AGREEMENT</option><option>JMF</option><option>TEST REPORT</option><option>INVOICE</option><option>CHALLAN</option><option>RA BILL</option></select></div></div>
+    <div class="row"><div><label>Document No</label><input id="docNo" placeholder="Document No"></div><div><label>Title</label><input id="docTitle" placeholder="Title"></div><div><label>Drive/File URL</label><input id="docUrl" placeholder="Drive/File URL"></div></div>
+    <button class="btn green" onclick="saveDocument()">💾 Save Document</button>
+  </div></section>
+
+  <section id="reports" class="page"><div class="card"><h2>📊 Reports / MIS</h2><p class="hero-sub">Dashboard totals are live from Google Sheet. Use individual Sheet tabs for detailed filtered registers and exports. Next-level PDF/Excel formatted reports can be generated from these saved sheets.</p><button class="btn" onclick="refresh()">🔄 Refresh Dashboard</button></div></section>
+  <section id="ai" class="page"><div class="card"><h2>🤖 JAGSONS AI</h2><p class="hero-sub">AI command layer is reserved for authorized database queries. Current Apps Script edition keeps all operational data ready in Google Sheets for AI summaries.</p></div></section>
 </div>
-<div id="camModal" class="modal"><div class="modalbox"><video id="cam" autoplay playsinline></video><button class="btn green" onclick="capture()">Capture</button> <button class="btn red" onclick="closeCam()">Close</button></div></div>
+
+<div id="camModal" class="modal"><div class="modalbox"><video id="cam" autoplay playsinline></video><div class="btn-bar"><button class="btn green" onclick="capture()">📸 Capture</button><button class="btn red" onclick="closeCam()">✕ Close</button></div></div></div>
+
 <script>
-let BOOT={projects:[]},gps={},stream=null,photoData='';const $=x=>document.getElementById(x),v=x=>$(x).value;
-const mods=[['home','HOME'],['projects','PROJECTS'],['dpr','DPR'],['chainage','🛣️ CHAINAGE'],['attendance','ATTENDANCE'],['material','MATERIAL'],['machinery','MACHINERY'],['vehicles','VEHICLES'],['plant','PLANT'],['measurement','MEASUREMENT/MB'],['rabill','RA BILL'],['purchase','PURCHASE'],['quality','QUALITY'],['safety','SAFETY'],['documents','DOCUMENTS'],['reports','REPORTS'],['ai','JAGSONS AI']];
-nav.innerHTML=mods.map(m=>`<button onclick="show('${m[0]}')">${m[1]}</button>`).join('');
-function show(id){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));$(id).classList.add('active')}
+let BOOT={projects:[]},gps={},stream=null,photoData='';
+const $=x=>document.getElementById(x),v=x=>$(x).value;
+const mods=[
+  ['home','🏠 HOME'],['projects','🏗 PROJECTS'],['dpr','📋 DPR'],['chainage','🛣️ CHAINAGE'],
+  ['attendance','👷 ATTENDANCE'],['material','📦 MATERIAL'],['machinery','🚜 MACHINERY'],
+  ['vehicles','🚚 VEHICLES'],['plant','🏭 PLANT'],['measurement','📐 MB'],
+  ['rabill','💰 RA BILL'],['purchase','🛒 PURCHASE'],['quality','✅ QUALITY'],
+  ['safety','⚠️ SAFETY'],['documents','📑 DOCS'],['reports','📊 REPORTS'],['ai','🤖 AI']
+];
+nav.innerHTML=mods.map(m=>`<button id="tab_${m[0]}" class="${m[0]==='home'?'active':''}" onclick="show('${m[0]}')">${m[1]}</button>`).join('');
+function show(id){
+  document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
+  $(id).classList.add('active');
+  document.querySelectorAll('#nav button').forEach(b=>b.classList.remove('active'));
+  const tb=$('tab_'+id);if(tb){tb.classList.add('active');try{tb.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'})}catch{}}
+}
+function tickClock(){
+  const now=new Date();
+  if($('liveClock')) liveClock.textContent=now.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'});
+  if($('liveDate')) liveDate.textContent=now.toLocaleDateString('en-IN',{weekday:'short',day:'2-digit',month:'short',year:'numeric'});
+}
+tickClock();setInterval(tickClock,15000);
 function call(fn,arg,ok){google.script.run.withSuccessHandler(ok||(()=>refresh())).withFailureHandler(e=>alert(e.message||e))[fn](arg)}
-function refresh(){google.script.run.withSuccessHandler(b=>{BOOT=b;render()}).withFailureHandler(e=>alert('Run setupJagsonsSmartSite() once. '+e.message)).bootApp()}
+function refresh(){
+  if($('cloudDot')) cloudDot.className='dot';
+  if($('cloudText')) cloudText.textContent='SYNCING CLOUD...';
+  google.script.run.withSuccessHandler(b=>{
+    BOOT=b;
+    if($('cloudDot')) cloudDot.className='dot online';
+    if($('cloudText')) cloudText.textContent='CLOUD CONNECTED';
+    render();
+  }).withFailureHandler(e=>{
+    if($('cloudDot')) cloudDot.className='dot err';
+    if($('cloudText')) cloudText.textContent='CLOUD ERROR';
+    kpis.innerHTML=`<div class="empty-note" style="grid-column:1/-1;color:#ff9494">लोड त्रुटी: ${(e&&e.message)||e}. एकदा setupJagsonsSmartSite() चालवा.</div>`;
+  }).bootApp();
+}
 function render(){
-  who.innerHTML=`<b>${BOOT.user.name}</b> · ${BOOT.user.role}`;
+  who.innerHTML=`<span class="who-pill">👤 ${BOOT.user.name} · ${BOOT.user.role}</span>`;
   let d=BOOT.dashboard||{};
-  const cards=[['PROJECTS',d.projects],['DPR TODAY',d.dprToday],['ATTENDANCE TODAY',d.attendanceToday],['MATERIAL',d.material],['MACHINERY',d.machinery],['VEHICLES',d.vehicles],['PLANT',d.plant],['MEASUREMENT / MB',d.measurements],['RA BILLS',d.raBills],['PURCHASE',d.purchase],['QUALITY',d.quality],['SAFETY',d.safety],['DOCUMENTS',d.documents]];
-  kpis.innerHTML=cards.map(x=>`<div class="card kpi"><small>${x[0]}</small><b>${Number(x[1]||0)}</b></div>`).join('');
+  const cards=[
+    ['PROJECTS',d.projects],['DPR TODAY',d.dprToday],['ATTENDANCE TODAY',d.attendanceToday],
+    ['MATERIAL',d.material],['MACHINERY',d.machinery],['VEHICLES',d.vehicles],
+    ['PLANT',d.plant],['MEASUREMENT / MB',d.measurements],['RA BILLS',d.raBills],
+    ['PURCHASE',d.purchase],['QUALITY',d.quality],['SAFETY',d.safety],['DOCUMENTS',d.documents]
+  ];
+  kpis.innerHTML=cards.map(x=>`<div class="kpi"><small>${x[0]}</small><b>${Number(x[1]||0)}</b></div>`).join('');
   let o=BOOT.projects.map(p=>`<option value="${p.id}">${p.name}</option>`).join('');
   ['dProject','aProject','mProject','mcProject','vProject','plProject','mbProject','raProject','puProject','qProject','sProject','docProject'].forEach(id=>$(id).innerHTML=o);
-  plist.innerHTML=BOOT.projects.length?BOOT.projects.map(p=>`<div class="card"><b>${p.name}</b> (${p.code||'-'})<br><small>${p.client||'-'} ${p.department?'· '+p.department:''}<br>Contract ₹ ${Number(p.contractValue||0).toLocaleString('en-IN')} · ${p.status||'ACTIVE'}<br>PM ${p.projectManager||'-'} · Engineer ${p.siteEngineer||'-'}<br>GPS ${p.lat||0}, ${p.lng||0} · ${p.radius||300}m<br>Physical ${p.physicalProgress||0}% · Financial ${p.financialProgress||0}%</small><br><button class="btn" onclick="editProject('${p.id}')">Edit</button> <button class="btn red" onclick="removeProject('${p.id}')">Delete</button></div>`).join(''):'<div class="card">No projects saved.</div>';
+  plist.innerHTML=BOOT.projects.length?BOOT.projects.map(p=>`<div class="proj-card"><b>${p.name}</b> <span style="color:#66e3d3">(${p.code||'-'})</span><br><small>${p.client||'-'} ${p.department?'· '+p.department:''}<br>Contract ₹ ${Number(p.contractValue||0).toLocaleString('en-IN')} · ${p.status||'ACTIVE'}<br>PM ${p.projectManager||'-'} · Engineer ${p.siteEngineer||'-'}<br>GPS ${p.lat||0}, ${p.lng||0} · ${p.radius||300}m<br>Physical ${p.physicalProgress||0}% · Financial ${p.financialProgress||0}%</small><div class="btn-bar"><button class="btn" onclick="editProject('${p.id}')">Edit</button><button class="btn red" onclick="removeProject('${p.id}')">Delete</button></div></div>`).join(''):'<div class="empty-note">No projects saved.</div>';
 }
-function today(){return new Date().toISOString().slice(0,10)};['dDate','mDate','mcDate','vDate','plDate','mbDate','raDate','puDate','qDate','sDate','docDate'].forEach(id=>$(id).value=today());
+function today(){return new Date().toISOString().slice(0,10)};
+['dDate','mDate','mcDate','vDate','plDate','mbDate','raDate','puDate','qDate','sDate','docDate'].forEach(id=>$(id).value=today());
 function siteGPS(){navigator.geolocation.getCurrentPosition(p=>{pLat.value=p.coords.latitude;pLng.value=p.coords.longitude},e=>alert(e.message),{enableHighAccuracy:true})}
 function saveProject(){
   const payload={id:v('pId')||'',name:v('pName'),code:v('pCode'),client:v('pClient'),department:v('pDept'),tenderNo:v('pTender'),workOrderNo:v('pWO'),contractValue:+v('pValue')||0,startDate:v('pStart'),completionDate:v('pCompletion'),projectManager:v('pPM'),siteEngineer:v('pEngineer'),location:v('pLocation'),lat:+v('pLat')||0,lng:+v('pLng')||0,radius:+v('pRadius')||300,projectType:v('pType'),status:v('pStatus'),physicalProgress:+v('pPhysical')||0,financialProgress:+v('pFinancial')||0};
@@ -110,4 +415,6 @@ function removeProject(id){
   if(!confirm('Delete Project Master: '+p.name+' ?'))return;
   google.script.run.withSuccessHandler(r=>{projectMsg.innerHTML='<span class="ok">'+r.message+'</span>';refresh()}).withFailureHandler(e=>projectMsg.innerHTML='<span class="warn">'+(e.message||e)+'</span>').deleteProject(id);
 }
-</script></body></html>
+</script>
+</body>
+</html>
