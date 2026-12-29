@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <meta name="theme-color" content="#0b2b5c" />
+  <title>JAGSONS SMART SITE™ · रस्ता चेनेज मोजणी</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0 0 28px;
+      background: #f1f5f9;
+      color: #0f172a;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif;
+      font-size: 14px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+    .topbar {
+      background: linear-gradient(100deg, #072b57, #1257a6);
+      color: #fff;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      box-shadow: 0 2px 10px rgba(7,43,87,0.2);
+    }
+    .topbar a {
+      color: #fff;
+      text-decoration: none;
+      background: rgba(255,255,255,0.16);
+      padding: 7px 11px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .wrap { max-width: 980px; margin: 12px auto 0; padding: 0 10px; display: flex; flex-direction: column; gap: 12px; }
+    .card {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 2px 10px rgba(15,23,42,0.04);
+    }
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    h1 { margin: 0; font-size: 18px; font-weight: 800; color: #0b2b5c; }
+    h2 { margin: 0; font-size: 15px; font-weight: 700; color: #0b2b5c; }
+    .muted { color: #475569; font-size: 12px; }
+    .tabular { font-variant-numeric: tabular-nums; }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
+    .btn-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    @media (min-width: 640px) {
+      .wrap { padding: 0 16px; }
+      .btn-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    label.field { display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 700; color: #334155; }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px;
+      border-radius: 9px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #0f172a;
+      font-size: 15px;
+      font-family: inherit;
+    }
+    input:focus, select:focus { outline: 2px solid #1257a6; outline-offset: 1px; background: #fff; }
+    input.emph { border: 2px solid #1257a6; font-weight: 800; color: #0b2b5c; }
+    button, label.btn {
+      cursor: pointer;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #0f172a;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 10px 12px;
+      min-height: 44px;
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    button:active:not(:disabled) { transform: scale(0.98); }
+    button:disabled { opacity: 0.42; cursor: not-allowed; }
+    .btn-primary { background: #1257a6; color: #fff; border-color: #1257a6; }
+    .btn-orange { background: #ef7d00; color: #fff; border-color: #ef7d00; }
+    .btn-green { background: #138a59; color: #fff; border-color: #138a59; }
+    .btn-danger { border-color: #dc2626; color: #dc2626; background: #fff; }
+    .btn-danger-solid { background: #dc2626; color: #fff; border-color: #dc2626; }
+    .btn-sm { padding: 6px 10px; min-height: 34px; font-size: 12px; border-radius: 8px; }
+    .btn-big { min-height: 48px; font-size: 14px; font-weight: 800; }
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid #cbd5e1;
+      background: #f1f5f9;
+      color: #334155;
+    }
+    .badge-ok { border-color: #15803d; color: #15803d; background: #f0fdf4; }
+    .badge-warn { border-color: #b45309; color: #b45309; background: #fffbeb; }
+    .badge-err { border-color: #b91c1c; color: #b91c1c; background: #fef2f2; }
+    .badge-primary { border-color: #1257a6; color: #1257a6; background: #eff6ff; }
+    .hero {
+      background: #0b2b5c;
+      color: #fff;
+      border-radius: 14px;
+      padding: 18px 12px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .hero-label { font-size: 12px; opacity: 0.85; text-transform: uppercase; letter-spacing: 0.7px; font-weight: 700; }
+    .hero-val { font-size: 44px; line-height: 1.05; font-weight: 900; color: #fbbf24; letter-spacing: -0.5px; }
+    @media (min-width: 640px) { .hero-val { font-size: 56px; } }
+    .hero-sub { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; font-size: 15px; }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+      font-size: 12px;
+      opacity: 0.9;
+      padding-top: 8px;
+      border-top: 1px solid rgba(255,255,255,0.2);
+    }
+    .banner {
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      font-size: 12px;
+      color: #0f172a;
+    }
+    .banner-ok { border-color: #15803d; color: #166534; background: #f0fdf4; }
+    .banner-warn { border-color: #d97706; color: #92400e; background: #fffbeb; }
+    .banner-err { border-color: #dc2626; color: #991b1b; background: #fef2f2; }
+    .tile { padding: 10px; border-radius: 10px; border: 1px solid #cbd5e1; background: #f8fafc; }
+    .tile-val { font-size: 17px; font-weight: 800; color: #0b2b5c; margin-top: 2px; }
+    .chip { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 999px; border: 1px solid #cbd5e1; background: #f8fafc; font-size: 12px; }
+    .table-wrap { overflow-x: auto; border: 1px solid #cbd5e1; border-radius: 10px; }
+    table { width: 100%; border-collapse: collapse; min-width: 720px; font-size: 12px; text-align: left; }
+    th, td { padding: 8px 10px; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
+    th { background: #f1f5f9; color: #334155; font-weight: 700; }
+    .hidden { display: none !important; }
+    textarea { min-height: 96px; font-size: 12px; }
+    .preset-row { display: flex; gap: 5px; margin-top: 4px; flex-wrap: wrap; }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff !important; padding: 0; }
+      .card { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar no-print">
+    <div>
+      <div style="font-weight:900; font-size:14px;">JAGSONS SMART SITE™</div>
+      <div style="font-size:12px; opacity:0.9;">🛣️ रस्ता चेनेज मोजणी (HTTPS Live GPS)</div>
+    </div>
+    <a href="./index.html">← मुख्य अ‍ॅप</a>
+  </div>
+
+  <div class="wrap">
+    <div class="card">
+      <div class="header">
+        <div>
+          <div class="row">
+            <h1>0+000 पासून रस्ता मोजणी</h1>
+            <span id="statusBadge" class="badge">तयार (IDLE)</span>
+            <span id="storageBadge" class="badge">Offline तपासत आहे...</span>
+          </div>
+          <div class="muted" style="margin-top:4px;">
+            Start दाबा → थांबाल तिथे <strong>Stop</strong> दाबा → लगेच KM / मीटर मिळवा → रुंदी-जाडी भरून सेव्ह करा.
+          </div>
+        </div>
+        <div class="row no-print">
+          <button id="btnModeGps" type="button" onclick="setMode('gps')">📍 Live GPS</button>
+          <button id="btnModeManual" type="button" onclick="setMode('manual')">📏 मॅन्युअल / डेमो</button>
+        </div>
+      </div>
+
+      <div class="banner banner-warn">
+        ⚠️ <strong>अचूकता नियम:</strong> साध्या मोबाईल GPS मध्ये <strong>±5 ते 15 मीटर</strong> फरक येऊ शकतो. हे प्राथमिक मोजणी/प्रगती नोंदीसाठी आहे — <strong>अंतिम PWD/NHAI MB बिलासाठी</strong> टेप, मोजणी चाक किंवा Total Station ने खात्री करूनच <em>Final Length</em> लॉक करा.
+      </div>
+
+      <div class="grid-3">
+        <label class="field">प्रोजेक्ट / रस्त्याचे नाव
+          <input id="projectInput" type="text" placeholder="उदा. SH-45 गाव ते महामार्ग" oninput="recalcForm()" />
+        </label>
+        <label class="field">सुरुवातीचा चेनेज (Start - m)
+          <div class="row" style="flex-wrap:nowrap;">
+            <input id="startChainageInput" type="number" min="0" step="0.1" value="0" oninput="onStartChainageChange()" class="tabular" />
+            <button type="button" class="btn-sm" onclick="resetStartToZero()" style="white-space:nowrap;">0 करा</button>
+          </div>
+        </label>
+        <label id="gpsFilterBox" class="field">GPS अचूकता फिल्टर (Max Error)
+          <select id="maxAccuracySelect">
+            <option value="15">कडक: ±15m पर्यंतच</option>
+            <option value="25" selected>शिफारस: ±25m पर्यंत</option>
+            <option value="40">सैल (झाडी/घाट): ±40m</option>
+          </select>
+        </label>
+        <div id="manualHintBox" class="field hidden">मॅन्युअल / डेमो मोड
+          <div class="banner" style="padding:8px 10px;">ऑफिस टेस्टिंग, टेप, चाक किंवा गाडी ओडोमीटरसाठी.</div>
+        </div>
+      </div>
+
+      <div class="hero">
+        <div class="hero-label">सध्याचा चेनेज (Current Chainage)</div>
+        <div id="heroChainage" class="hero-val tabular">0+000.0</div>
+        <div class="hero-sub tabular">
+          <span>KM: <strong id="heroKm">0.000 km</strong></span>
+          <span>Meter: <strong id="heroMeters">0.0 m</strong></span>
+          <span>वेळ: <strong id="heroTimer">00:00</strong></span>
+        </div>
+        <div id="liveMetaRow" class="hero-meta tabular">
+          <span id="metaAcc">GPS अचूकता: —</span>
+          <span id="metaPoints">पॉइंट्स: 0 (वगळले: 0)</span>
+          <span id="metaLastCoord">GPS: —</span>
+        </div>
+      </div>
+
+      <div id="runtimeMsg" class="banner hidden"></div>
+
+      <div id="gpsControls" class="btn-grid no-print">
+        <button id="btnStart" type="button" class="btn-green btn-big" onclick="startTracking()">▶ सुरू करा (GPS)</button>
+        <button id="btnPause" type="button" class="btn-big" onclick="togglePause()" disabled>⏸ थांबवा</button>
+        <button id="btnCheckpoint" type="button" class="btn-big" onclick="toggleCheckpointBox()" disabled>🚩 खूण / पॉइंट</button>
+        <button id="btnStop" type="button" class="btn-danger-solid btn-big" onclick="stopAndLock()" disabled>⏹ Stop व मोजणी</button>
+      </div>
+
+      <div id="manualControls" class="hidden no-print" style="display:flex; flex-direction:column; gap:10px;">
+        <div class="btn-grid">
+          <button id="btnDemoStart" type="button" class="btn-green btn-big" onclick="toggleDemoWalk()">▶ डेमो चालू करा</button>
+          <button type="button" class="btn-big" onclick="addSimulatedMeters(50)">+50 m जोडा</button>
+          <button type="button" class="btn-big" onclick="toggleCheckpointBox()">🚩 खूण / पॉइंट</button>
+          <button type="button" class="btn-danger-solid btn-big" onclick="stopAndLock()">⏹ Stop व मोजणी</button>
+        </div>
+        <div class="grid-3">
+          <label class="field">थेट अंतर (Meter)
+            <input id="manualEndInput" type="number" min="0" step="0.1" placeholder="उदा. 1250" oninput="onManualEndInput()" class="tabular" />
+          </label>
+          <label class="field">किंवा KM मध्ये
+            <input id="manualKmInput" type="number" min="0" step="0.001" placeholder="उदा. 1.250" oninput="onManualKmInput()" class="tabular" />
+          </label>
+          <div class="field">झटपट वाढवा / रिसेट
+            <div class="row">
+              <button type="button" class="btn-sm" onclick="addSimulatedMeters(10)">+10m</button>
+              <button type="button" class="btn-sm" onclick="addSimulatedMeters(100)">+100m</button>
+              <button type="button" class="btn-sm" onclick="addSimulatedMeters(500)">+500m</button>
+              <button type="button" class="btn-sm" onclick="addSimulatedMeters(1000)">+1km</button>
+              <button type="button" class="btn-sm btn-danger" onclick="resetCurrentRun()">↺ रिसेट</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="checkpointBox" class="banner hidden no-print">
+        <div class="row">
+          <strong style="white-space:nowrap;">🚩 चेनेज <span id="cpLiveCh" class="tabular">0+000.0</span> खूण:</strong>
+          <input id="cpNoteInput" type="text" placeholder="उदा. पुलिया, शाळा वळण, जंक्शन" style="flex:1; min-width:160px;" />
+          <button type="button" class="btn-primary btn-sm" onclick="saveCheckpoint()">सेव्ह खूण</button>
+          <button type="button" class="btn-sm" onclick="closeCheckpointBox()">बंद</button>
+        </div>
+      </div>
+
+      <div id="checkpointSection" class="hidden" style="border-top:1px solid #e2e8f0; padding-top:8px;">
+        <div class="row" style="justify-content:space-between; margin-bottom:6px;">
+          <strong style="font-size:12px;">🚩 मधल्या खुणा / Checkpoints (<span id="cpCount">0</span>)</strong>
+          <button type="button" class="btn-sm no-print" onclick="clearCheckpoints()">सर्व पुसा</button>
+        </div>
+        <div id="checkpointList" class="row"></div>
+      </div>
+    </div>
+
+    <div id="measurementCard" class="card">
+      <div class="header" style="padding-bottom:8px;">
+        <div>
+          <h2>📐 पायरी २: लांबी, रुंदी, जाडी व बाकी तपशील</h2>
+          <div class="muted">Stop दाबल्यावर चेनेज आपोआप येईल. बिलासाठी टेप/चाकानुसार लांबी बदलू शकता.</div>
+        </div>
+        <span id="lockBadge" class="badge">अद्याप लॉक नाही</span>
+      </div>
+
+      <div class="grid-4">
+        <label class="field">Chainage From (m)
+          <input id="fFrom" type="number" min="0" step="0.1" value="0" oninput="recalcForm('chainage')" class="tabular" />
+        </label>
+        <label class="field">Chainage To (m)
+          <input id="fTo" type="number" min="0" step="0.1" value="0" oninput="recalcForm('chainage')" class="tabular" />
+        </label>
+        <label class="field">अंतिम लांबी — Final Length (m)
+          <input id="fLength" type="number" min="0" step="0.1" value="0" oninput="recalcForm('length')" class="tabular emph" />
+        </label>
+        <label class="field">मोजणीचा स्रोत (Source)
+          <select id="fSource">
+            <option value="GPS Estimate">GPS Estimate (±5–15m)</option>
+            <option value="Manual / Demo">Manual / Demo</option>
+            <option value="Measuring Wheel">Measuring Wheel (मोजणी चाक)</option>
+            <option value="Tape">Measuring Tape (टेप)</option>
+            <option value="Odometer">Vehicle Odometer (गाडी मीटर)</option>
+            <option value="Total Station">Total Station / Survey</option>
+          </select>
+        </label>
+      </div>
+
+      <div id="varianceWarning" class="banner banner-warn hidden"></div>
+
+      <div class="grid-4">
+        <label class="field">कामाचा प्रकार (Work / Layer)
+          <select id="fWorkType" onchange="recalcForm()">
+            <option>GSB</option><option>WMM</option><option selected>DBM</option><option>BC</option>
+            <option>BM</option><option>RCC Road</option><option>Milling</option><option>Tack Coat</option>
+            <option>Prime Coat</option><option>Shoulder / Side Patti</option><option>Drain / Gatar</option>
+            <option>Earthwork</option><option>Patch Work</option><option>Other</option>
+          </select>
+        </label>
+        <div class="field">रुंदी — Width (m)
+          <input id="fWidth" type="number" min="0" step="0.01" placeholder="उदा. 5.5" oninput="recalcForm()" class="tabular" />
+          <div class="preset-row no-print">
+            <button type="button" class="btn-sm" onclick="setWidth(3.0)">3.0</button>
+            <button type="button" class="btn-sm" onclick="setWidth(3.75)">3.75</button>
+            <button type="button" class="btn-sm" onclick="setWidth(5.5)">5.5</button>
+            <button type="button" class="btn-sm" onclick="setWidth(7.0)">7.0</button>
+          </div>
+        </div>
+        <label class="field">जाडी / उंची — Thickness (mm)
+          <input id="fThickness" type="number" min="0" step="1" placeholder="उदा. 50 (ऐच्छिक)" oninput="recalcForm()" class="tabular" />
+        </label>
+        <div class="grid-2" style="grid-template-columns:1fr 1fr;">
+          <label class="field">Nos
+            <input id="fNos" type="number" min="1" step="1" value="1" oninput="recalcForm()" class="tabular" />
+          </label>
+          <label class="field">Density (MT/Cum)
+            <input id="fDensity" type="number" min="0" step="0.01" placeholder="[VERIFY]" oninput="recalcForm()" class="tabular" />
+          </label>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <label class="field">मोजणी करणारा (Engineer / Supervisor)
+          <input id="fOwner" type="text" placeholder="उदा. राजेश पाटील" />
+        </label>
+        <label class="field">शेरा / खूण (Remarks)
+          <input id="fRemarks" type="text" placeholder="उदा. पुलापासून शाळेच्या वळणापर्यंत" />
+        </label>
+      </div>
+
+      <div class="grid-4">
+        <div class="tile"><div class="muted">लांबी (Length)</div><div id="outLen" class="tile-val tabular">0.0 m</div><div id="outKm" class="muted tabular">0.000 km</div></div>
+        <div class="tile"><div class="muted">क्षेत्रफळ (Area)</div><div id="outArea" class="tile-val tabular">—</div><div class="muted">Sq.m (L×W×Nos)</div></div>
+        <div class="tile"><div class="muted">घनफळ (Volume)</div><div id="outVol" class="tile-val tabular">—</div><div class="muted">Cum (Area×T/1000)</div></div>
+        <div class="tile"><div class="muted">अंदाजित वजन (MT)</div><div id="outMt" class="tile-val tabular">—</div><div id="outMtNote" class="muted">Density दिल्यास निघेल</div></div>
+      </div>
+
+      <div id="overlapGuard" class="banner banner-err hidden">
+        <div id="overlapText" style="font-weight:700; margin-bottom:6px;"></div>
+        <label style="display:flex; align-items:flex-start; gap:8px; cursor:pointer;">
+          <input id="allowOverlapCheck" type="checkbox" style="width:auto; margin-top:3px;" />
+          <span>हो, हा ओव्हरलॅप जाणीवपूर्वक आहे (Rework / दुसरा थर) आणि कारण शेऱ्यात लिहिले आहे.</span>
+        </label>
+      </div>
+
+      <div id="formMsg" class="banner hidden"></div>
+
+      <div class="row no-print">
+        <button type="button" class="btn-green btn-big" onclick="saveRecord(false)">💾 नोंद सेव्ह करा</button>
+        <button type="button" class="btn-orange btn-big" onclick="saveRecord(true)">➡️ सेव्ह करून पुढे सुरू करा</button>
+        <button type="button" onclick="cancelEditOrClearForm()" style="margin-left:auto;">फॉर्म साफ करा</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="header" style="padding-bottom:8px;">
+        <h2>📋 सेव्ह केलेल्या रस्ता मोजण्या (Register)</h2>
+        <div class="row no-print">
+          <button type="button" class="btn-sm" onclick="copyWhatsappSummary()">📋 WhatsApp सारांश</button>
+          <button type="button" class="btn-sm" onclick="exportCSV()">⬇️ Excel / CSV</button>
+          <button type="button" class="btn-sm" onclick="exportJSON()">💾 Backup JSON</button>
+          <label class="btn btn-sm">📂 Restore<input type="file" accept=".json,application/json" onchange="importJSON(event)" class="hidden" /></label>
+          <button type="button" class="btn-sm" onclick="window.print()">🖨️ Print</button>
+        </div>
+      </div>
+
+      <div id="copyBox" class="hidden no-print" style="display:flex; flex-direction:column; gap:6px;">
+        <div class="row" style="justify-content:space-between;">
+          <strong style="font-size:12px;">हा सारांश सिलेक्ट करून कॉपी करा:</strong>
+          <button type="button" class="btn-sm" onclick="$('copyBox').classList.add('hidden')">बंद</button>
+        </div>
+        <textarea id="copyTextarea" readonly></textarea>
+      </div>
+
+      <div class="grid-4">
+        <select id="filterWork" onchange="renderTable()">
+          <option value="">सर्व काम प्रकार</option>
+        </select>
+        <div class="tile"><div class="muted">एकूण नोंदी</div><div id="totCount" class="tile-val tabular">0</div></div>
+        <div class="tile"><div class="muted">एकूण लांबी</div><div id="totLen" class="tile-val tabular" style="font-size:14px;">0.0 m (0.000 km)</div></div>
+        <div class="tile"><div class="muted">एकूण क्षेत्रफळ / घनफळ</div><div id="totArea" class="tile-val tabular" style="font-size:13px;">0.00 Sq.m / 0.000 Cum</div></div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th><th>तारीख / वेळ</th><th>प्रोजेक्ट</th><th>चेनेज (From → To)</th>
+              <th>लांबी</th><th>काम / रुंदी / जाडी</th><th>Sq.m / Cum / MT</th><th>स्रोत</th><th class="no-print">कृती</th>
+            </tr>
+          </thead>
+          <tbody id="registerBody"></tbody>
+        </table>
+      </div>
+      <div id="emptyState" class="muted" style="text-align:center; padding:10px;">
+        अद्याप एकही नोंद नाही. वरून मोजणी सुरू करा → “Stop व मोजणी” दाबा → सेव्ह करा.
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'jagsons_road_chainage_records_v1';
+    const PREFS_KEY = 'jagsons_road_chainage_prefs_v1';
+
+    let mode = window.isSecureContext && navigator.geolocation ? 'gps' : 'manual';
+    let running = false;
+    let paused = false;
+    let demoTimer = null;
+    let watchId = null;
+    let gpsNoFixTimer = null;
+    let wakeLock = null;
+    let timerInterval = null;
+    let startTimeMs = 0;
+    let elapsedBeforePauseMs = 0;
+
+    let startChainageM = 0;
+    let distanceM = 0;
+    let rawGpsDistanceM = 0;
+    let lastAcceptedCoord = null;
+    let startCoord = null;
+    let acceptedPoints = 0;
+    let ignoredPoints = 0;
+    let lastAccuracy = null;
+    let checkpoints = [];
+    let editingId = null;
+    let pendingDeleteId = null;
+    let records = [];
+    let storageOk = false;
+
+    function $(id) { return document.getElementById(id); }
+
+    function checkStorage() {
+      try {
+        const k = '__rc_test__';
+        localStorage.setItem(k, '1');
+        localStorage.removeItem(k);
+        storageOk = true;
+      } catch { storageOk = false; }
+      const b = $('storageBadge');
+      if (storageOk) { b.textContent = 'Offline सेव्ह चालू'; b.className = 'badge badge-ok'; }
+      else { b.textContent = 'तात्पुरती मेमरी'; b.className = 'badge badge-warn'; }
+    }
+
+    function fmtChainage(meters) {
+      const m = Math.round(Math.max(0, Number(meters) || 0) * 10) / 10;
+      const km = Math.floor(m / 1000);
+      const rem = m - km * 1000;
+      return km + '+' + rem.toFixed(1).padStart(5, '0');
+    }
+
+    function haversineMeters(lat1, lon1, lat2, lon2) {
+      const R = 6371000;
+      const toRad = d => d * Math.PI / 180;
+      const dLat = toRad(lat2 - lat1);
+      const dLon = toRad(lon2 - lon1);
+      const a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+                Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) *
+                Math.sin(dLon / 2) * Math.sin(dLon / 2);
+      return 2 * R * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    }
+
+    function escapeHtml(s) {
+      return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+      });
+    }
+
+    function showBanner(elId, text, tone) {
+      const el = $(elId);
+      if (!text) { el.classList.add('hidden'); el.textContent = ''; return; }
+      el.className = tone === 'ok' ? 'banner banner-ok' :
+                     tone === 'warn' ? 'banner banner-warn' :
+                     tone === 'err' ? 'banner banner-err' : 'banner';
+      el.textContent = text;
+    }
+
+    function setStatusBadge(label, tone) {
+      const b = $('statusBadge');
+      b.textContent = label;
+      b.className = 'badge ' + (
+        tone === 'live' ? 'badge-ok' :
+        tone === 'paused' ? 'badge-warn' :
+        tone === 'err' ? 'badge-err' :
+        tone === 'locked' ? 'badge-primary' : ''
+      );
+    }
+
+    function savePrefs() {
+      if (!storageOk) return;
+      try {
+        localStorage.setItem(PREFS_KEY, JSON.stringify({
+          project: $('projectInput').value.trim(),
+          owner: $('fOwner').value.trim(),
+          width: $('fWidth').value,
+          workType: $('fWorkType').value,
+        }));
+      } catch {}
+    }
+
+    function loadState() {
+      if (!storageOk) return;
+      try {
+        const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+        if (Array.isArray(parsed)) records = parsed;
+      } catch { records = []; }
+      try {
+        const p = JSON.parse(localStorage.getItem(PREFS_KEY) || '{}');
+        if (p.project) $('projectInput').value = p.project;
+        if (p.owner) $('fOwner').value = p.owner;
+        if (p.width) $('fWidth').value = p.width;
+        if (p.workType) $('fWorkType').value = p.workType;
+      } catch {}
+    }
+
+    function persistRecords() {
+      if (!storageOk) return;
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(records)); }
+      catch { showBanner('formMsg', 'मेमरी भरली आहे — लगेच Backup JSON डाउनलोड करा.', 'err'); }
+    }
+
+    function setMode(next) {
+      if (running || demoTimer) {
+        showBanner('runtimeMsg', 'मोड बदलण्यापूर्वी चालू मोजणी Stop किंवा रिसेट करा.', 'warn');
+        return;
+      }
+      mode = next;
+      const isGps = mode === 'gps';
+      $('btnModeGps').className = isGps ? 'btn-primary' : '';
+      $('btnModeManual').className = !isGps ? 'btn-primary' : '';
+      $('gpsControls').classList.toggle('hidden', !isGps);
+      $('gpsFilterBox').classList.toggle('hidden', !isGps);
+      $('manualControls').classList.toggle('hidden', isGps);
+      $('manualHintBox').classList.toggle('hidden', isGps);
+      $('liveMetaRow').classList.toggle('hidden', !isGps);
+      $('fSource').value = isGps ? 'GPS Estimate' : 'Manual / Demo';
+      showBanner('runtimeMsg', '');
+      updateHero();
+    }
+
+    function onStartChainageChange() {
+      if (running || demoTimer) return;
+      startChainageM = Math.max(0, Number($('startChainageInput').value) || 0);
+      updateHero();
+    }
+
+    function resetStartToZero() {
+      if (running || demoTimer) { showBanner('runtimeMsg', 'आधी Stop दाबून चालू मोजणी थांबवा.', 'warn'); return; }
+      startChainageM = 0; distanceM = 0; rawGpsDistanceM = 0;
+      $('startChainageInput').value = '0'; $('manualEndInput').value = ''; $('manualKmInput').value = '';
+      checkpoints = []; renderCheckpoints(); updateHero();
+      showBanner('runtimeMsg', 'चेनेज 0+000.0 वर सेट केला आहे.', 'info');
+    }
+
+    function updateHero() {
+      $('heroChainage').textContent = fmtChainage(startChainageM + distanceM);
+      $('heroKm').textContent = (distanceM / 1000).toFixed(3) + ' km';
+      $('heroMeters').textContent = distanceM.toFixed(1) + ' m';
+      $('metaAcc').textContent = lastAccuracy != null ? 'GPS अचूकता: ±' + Math.round(lastAccuracy) + ' m' : 'GPS अचूकता: —';
+      $('metaPoints').textContent = 'पॉइंट्स: ' + acceptedPoints + ' (वगळले: ' + ignoredPoints + ')';
+      $('metaLastCoord').textContent = lastAcceptedCoord
+        ? 'GPS: ' + lastAcceptedCoord.lat.toFixed(5) + ', ' + lastAcceptedCoord.lon.toFixed(5)
+        : 'GPS: —';
+    }
+
+    function formatElapsed(ms) {
+      const s = Math.max(0, Math.floor(ms / 1000));
+      return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+    }
+
+    function startTimer() {
+      stopTimer(); startTimeMs = Date.now();
+      timerInterval = setInterval(function () {
+        $('heroTimer').textContent = formatElapsed(elapsedBeforePauseMs + (paused ? 0 : Date.now() - startTimeMs));
+      }, 400);
+    }
+
+    function stopTimer() { if (timerInterval) { clearInterval(timerInterval); timerInterval = null; } }
+
+    function requestWakeLock() {
+      try {
+        if (navigator.wakeLock && navigator.wakeLock.request) {
+          navigator.wakeLock.request('screen').then(function (wl) { wakeLock = wl; }).catch(function () {});
+        }
+      } catch {}
+    }
+
+    function releaseWakeLock() { if (wakeLock) { try { wakeLock.release(); } catch {} wakeLock = null; } }
+
+    function setGpsButtons() {
+      $('btnStart').disabled = running;
+      $('btnPause').disabled = !running;
+      $('btnPause').textContent = paused ? '▶ पुन्हा सुरू' : '⏸ थांबवा';
+      $('btnCheckpoint').disabled = !running;
+      $('btnStop').disabled = !running;
+      $('startChainageInput').disabled = running;
+    }
+
+    function startTracking() {
+      if (typeof navigator === 'undefined' || !navigator.geolocation) {
+        showBanner('runtimeMsg', 'या डिव्हाइसवर GPS उपलब्ध नाही. “मॅन्युअल / डेमो” मोड वापरा.', 'err');
+        setStatusBadge('GPS नाही', 'err');
+        return;
+      }
+      startChainageM = Math.max(0, Number($('startChainageInput').value) || 0);
+      distanceM = 0; rawGpsDistanceM = 0; acceptedPoints = 0; ignoredPoints = 0;
+      lastAcceptedCoord = null; startCoord = null; lastAccuracy = null;
+      checkpoints = []; elapsedBeforePauseMs = 0; running = true; paused = false;
+      renderCheckpoints(); setGpsButtons();
+      setStatusBadge('GPS शोधत आहे...', 'live');
+      showBanner('runtimeMsg', 'GPS सिग्नल शोधत आहे... उघड्या आकाशाखाली सुरुवातीच्या बिंदूवर काही सेकंद थांबा.', 'info');
+      startTimer(); requestWakeLock();
+
+      if (gpsNoFixTimer) clearTimeout(gpsNoFixTimer);
+      gpsNoFixTimer = setTimeout(function () {
+        if (running && acceptedPoints === 0) {
+          showBanner('runtimeMsg', '8 सेकंदांत GPS सिग्नल मिळाला नाही. इमारतीबाहेर प्रयत्न करा, Location Allow तपासा, किंवा “मॅन्युअल / डेमो” वापरा.', 'warn');
+        }
+      }, 8000);
+
+      try {
+        watchId = navigator.geolocation.watchPosition(onGpsPosition, onGpsError, {
+          enableHighAccuracy: true, maximumAge: 1000, timeout: 12000,
+        });
+      } catch (err) {
+        stopWatchOnly(); running = false; paused = false; setGpsButtons();
+        setStatusBadge('GPS ब्लॉक', 'err');
+        showBanner('runtimeMsg', 'GPS ब्लॉक आहे (' + (err && err.message ? err.message : 'Policy') + '). “मॅन्युअल / डेमो” वापरा.', 'err');
+      }
+      updateHero();
+    }
+
+    function onGpsPosition(pos) {
+      if (!running || paused) return;
+      if (gpsNoFixTimer) { clearTimeout(gpsNoFixTimer); gpsNoFixTimer = null; }
+      const c = pos.coords, ts = pos.timestamp || Date.now();
+      lastAccuracy = c.accuracy;
+      const maxAcc = Number($('maxAccuracySelect').value) || 25;
+      if (c.accuracy > maxAcc) {
+        ignoredPoints++;
+        showBanner('runtimeMsg', 'कमकुवत GPS (±' + Math.round(c.accuracy) + 'm > ±' + maxAcc + 'm) — पॉइंट वगळला.', 'warn');
+        updateHero(); return;
+      }
+      if (!lastAcceptedCoord) {
+        lastAcceptedCoord = { lat: c.latitude, lon: c.longitude, ts: ts };
+        startCoord = { lat: c.latitude, lon: c.longitude, ts: ts };
+        acceptedPoints = 1;
+        setStatusBadge('LIVE GPS चालू', 'live');
+        showBanner('runtimeMsg', 'स्टार्ट पॉइंट लॉक (±' + Math.round(c.accuracy) + 'm). आता पुढे चला — थांबाल तिथे Stop दाबा.', 'ok');
+        updateHero(); return;
+      }
+      const step = haversineMeters(lastAcceptedCoord.lat, lastAcceptedCoord.lon, c.latitude, c.longitude);
+      const dtSec = Math.max(0.5, (ts - lastAcceptedCoord.ts) / 1000);
+      const deadband = Math.max(3, c.accuracy * 0.4);
+      if (step < deadband) { ignoredPoints++; updateHero(); return; }
+      if (step / dtSec > 35) { ignoredPoints++; showBanner('runtimeMsg', 'अवास्तव GPS उडी वगळली.', 'warn'); updateHero(); return; }
+      distanceM += step; rawGpsDistanceM = distanceM;
+      lastAcceptedCoord = { lat: c.latitude, lon: c.longitude, ts: ts };
+      acceptedPoints++;
+      showBanner('runtimeMsg', 'GPS ट्रॅकिंग सुरू — ±' + Math.round(c.accuracy) + 'm.', 'ok');
+      updateHero();
+    }
+
+    function onGpsError(err) {
+      if (gpsNoFixTimer) { clearTimeout(gpsNoFixTimer); gpsNoFixTimer = null; }
+      const msgs = {
+        1: 'Location परवानगी नाकारली आहे. मोबाईल Chrome मध्ये या साईटसाठी Location Allow करा.',
+        2: 'GPS सिग्नल मिळत नाही. उघड्या आकाशाखाली प्रयत्न करा किंवा “मॅन्युअल / डेमो” वापरा.',
+        3: 'GPS सिग्नल Timeout. पुन्हा प्रयत्न करा.',
+      };
+      showBanner('runtimeMsg', msgs[err.code] || ('GPS त्रुटी: ' + err.message), 'err');
+      stopWatchOnly(); running = false; paused = false; setGpsButtons();
+      setStatusBadge('GPS थांबले', 'err');
+    }
+
+    function stopWatchOnly() {
+      if (gpsNoFixTimer) { clearTimeout(gpsNoFixTimer); gpsNoFixTimer = null; }
+      if (watchId !== null && navigator.geolocation) { try { navigator.geolocation.clearWatch(watchId); } catch {} watchId = null; }
+      if (demoTimer) { clearInterval(demoTimer); demoTimer = null; }
+      stopTimer(); releaseWakeLock();
+      $('btnDemoStart').textContent = '▶ डेमो चालू करा';
+    }
+
+    function togglePause() {
+      if (!running) return;
+      if (!paused) {
+        elapsedBeforePauseMs += Date.now() - startTimeMs; paused = true;
+        setStatusBadge('थांबवले (PAUSED)', 'paused');
+        showBanner('runtimeMsg', 'तात्पुरते थांबवले. पुन्हा सुरू दाबल्यावर पुढील अंतर जोडले जाईल.', 'warn');
+      } else {
+        paused = false; startTimeMs = Date.now(); lastAcceptedCoord = null;
+        setStatusBadge('LIVE GPS चालू', 'live');
+        showBanner('runtimeMsg', 'पुन्हा सुरू — नवीन GPS पॉइंट लॉक होत आहे.', 'ok');
+      }
+      setGpsButtons();
+    }
+
+    function toggleDemoWalk() {
+      if (demoTimer) {
+        clearInterval(demoTimer); demoTimer = null;
+        elapsedBeforePauseMs += Date.now() - startTimeMs; stopTimer();
+        $('btnDemoStart').textContent = '▶ डेमो पुढे सुरू';
+        setStatusBadge('डेमो थांबवला', 'paused');
+        return;
+      }
+      startChainageM = Math.max(0, Number($('startChainageInput').value) || 0);
+      startTimer(); $('btnDemoStart').textContent = '⏸ डेमो थांबवा';
+      setStatusBadge('डेमो सुरू...', 'live');
+      demoTimer = setInterval(function () {
+        distanceM += 2.5;
+        $('manualEndInput').value = distanceM.toFixed(1);
+        $('manualKmInput').value = (distanceM / 1000).toFixed(3);
+        updateHero();
+      }, 500);
+    }
+
+    function onManualEndInput() {
+      const val = Number($('manualEndInput').value); if (isNaN(val) || val < 0) return;
+      startChainageM = Math.max(0, Number($('startChainageInput').value) || 0);
+      distanceM = val; rawGpsDistanceM = 0; $('manualKmInput').value = (val / 1000).toFixed(3); updateHero();
+    }
+
+    function onManualKmInput() {
+      const km = Number($('manualKmInput').value); if (isNaN(km) || km < 0) return;
+      const m = km * 1000;
+      startChainageM = Math.max(0, Number($('startChainageInput').value) || 0);
+      distanceM = m; rawGpsDistanceM = 0; $('manualEndInput').value = m.toFixed(1); updateHero();
+    }
+
+    function addSimulatedMeters(addM) {
+      startChainageM = Math.max(0, Number($('startChainageInput').value) || 0);
+      distanceM = Math.max(0, distanceM + addM);
+      $('manualEndInput').value = distanceM.toFixed(1);
+      $('manualKmInput').value = (distanceM / 1000).toFixed(3);
+      updateHero(); setStatusBadge('मॅन्युअल मोजणी', 'live');
+    }
+
+    function toggleCheckpointBox() {
+      $('cpLiveCh').textContent = fmtChainage(startChainageM + distanceM);
+      $('cpNoteInput').value = 'पॉइंट ' + (checkpoints.length + 1);
+      $('checkpointBox').classList.remove('hidden');
+      try { $('cpNoteInput').focus(); } catch {}
+    }
+
+    function closeCheckpointBox() { $('checkpointBox').classList.add('hidden'); }
+
+    function saveCheckpoint() {
+      const ch = startChainageM + distanceM;
+      const label = $('cpNoteInput').value.trim() || ('पॉइंट ' + (checkpoints.length + 1));
+      checkpoints.push({
+        chainage: Number(ch.toFixed(1)), label: label,
+        time: new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' }),
+        lat: lastAcceptedCoord ? Number(lastAcceptedCoord.lat.toFixed(6)) : null,
+        lon: lastAcceptedCoord ? Number(lastAcceptedCoord.lon.toFixed(6)) : null,
+      });
+      $('checkpointBox').classList.add('hidden');
+      renderCheckpoints();
+      showBanner('runtimeMsg', 'खूण सेव्ह: ' + fmtChainage(ch) + ' — ' + label, 'ok');
+    }
+
+    function clearCheckpoints() { checkpoints = []; renderCheckpoints(); }
+
+    function renderCheckpoints() {
+      $('cpCount').textContent = checkpoints.length;
+      $('checkpointSection').classList.toggle('hidden', checkpoints.length === 0);
+      $('checkpointList').innerHTML = checkpoints.map(function (cp) {
+        return '<span class="chip tabular"><strong>' + fmtChainage(cp.chainage) + '</strong> <span class="muted">' + escapeHtml(cp.label) + ' (' + cp.time + ')</span></span>';
+      }).join('');
+    }
+
+    function resetCurrentRun() {
+      stopWatchOnly(); running = false; paused = false; distanceM = 0; rawGpsDistanceM = 0;
+      acceptedPoints = 0; ignoredPoints = 0; lastAcceptedCoord = null; startCoord = null; lastAccuracy = null;
+      elapsedBeforePauseMs = 0; $('heroTimer').textContent = '00:00';
+      $('manualEndInput').value = ''; $('manualKmInput').value = '';
+      checkpoints = []; renderCheckpoints(); setGpsButtons();
+      setStatusBadge('तयार (IDLE)', 'idle'); showBanner('runtimeMsg', ''); updateHero();
+    }
+
+    function stopAndLock() {
+      if (running || demoTimer) { stopWatchOnly(); running = false; paused = false; setGpsButtons(); }
+      if (distanceM <= 0) { showBanner('runtimeMsg', 'अंतर 0 आहे! पुढे चला किंवा मॅन्युअल मीटर टाका.', 'warn'); return; }
+      const fromM = Number(startChainageM.toFixed(1));
+      const toM = Number((startChainageM + distanceM).toFixed(1));
+      const lenM = Number(distanceM.toFixed(1));
+      editingId = null;
+      $('fFrom').value = fromM; $('fTo').value = toM; $('fLength').value = lenM;
+      $('fSource').value = mode === 'gps' ? 'GPS Estimate' : 'Manual / Demo';
+      $('lockBadge').textContent = 'लॉक: ' + fmtChainage(fromM) + ' → ' + fmtChainage(toM);
+      $('lockBadge').className = 'badge badge-primary tabular';
+      setStatusBadge('लॉक केले (STOPPED)', 'locked');
+      showBanner('runtimeMsg', 'लॉक झाले: ' + lenM + ' m (' + (lenM / 1000).toFixed(3) + ' km). आता खाली रुंदी व इतर माहिती भरा.', 'ok');
+      recalcForm('length');
+      try { $('measurementCard').scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch {}
+    }
+
+    function setWidth(w) { $('fWidth').value = w; recalcForm(); }
+
+    function recalcForm(origin) {
+      let from = Math.max(0, Number($('fFrom').value) || 0);
+      let to = Math.max(0, Number($('fTo').value) || 0);
+      let len = Math.max(0, Number($('fLength').value) || 0);
+      if (origin === 'chainage') { len = Math.max(0, to - from); $('fLength').value = len.toFixed(1); }
+      else if (origin === 'length') { to = from + len; $('fTo').value = to.toFixed(1); }
+
+      const vw = $('varianceWarning');
+      if (rawGpsDistanceM > 0 && Math.abs(len - rawGpsDistanceM) / rawGpsDistanceM > 0.02) {
+        const diff = len - rawGpsDistanceM;
+        vw.textContent = 'नोंद: तुम्ही लांबी GPS मोजणीपेक्षा (' + rawGpsDistanceM.toFixed(1) + ' m) ' + (diff > 0 ? '+' : '') + diff.toFixed(1) + ' m बदलली आहे. Source योग्य निवडा.';
+        vw.classList.remove('hidden');
+      } else { vw.classList.add('hidden'); }
+
+      const width = Number($('fWidth').value) || 0;
+      const thickMm = Number($('fThickness').value) || 0;
+      const nos = Math.max(1, Number($('fNos').value) || 1);
+      const density = Number($('fDensity').value) || 0;
+      $('outLen').textContent = len.toFixed(1) + ' m';
+      $('outKm').textContent = (len / 1000).toFixed(3) + ' km';
+      const area = len > 0 && width > 0 ? len * width * nos : 0;
+      const vol = area > 0 && thickMm > 0 ? area * (thickMm / 1000) : 0;
+      const mt = vol > 0 && density > 0 ? vol * density : 0;
+      $('outArea').textContent = area > 0 ? area.toFixed(2) + ' Sq.m' : '—';
+      $('outVol').textContent = vol > 0 ? vol.toFixed(3) + ' Cum' : '—';
+      if (mt > 0) { $('outMt').textContent = mt.toFixed(2) + ' MT'; $('outMtNote').textContent = '[VERIFY] Density: ' + density; }
+      else { $('outMt').textContent = '—'; $('outMtNote').textContent = 'Density दिल्यास निघेल'; }
+      checkOverlap(from, to);
+    }
+
+    function findOverlaps(from, to) {
+      if (to <= from) return [];
+      const proj = ($('projectInput').value.trim() || 'Default Road').toLowerCase();
+      const work = $('fWorkType').value;
+      return records.filter(function (r) {
+        if (editingId && r.id === editingId) return false;
+        if ((r.project || 'Default Road').trim().toLowerCase() !== proj) return false;
+        if (r.workType !== work) return false;
+        return Math.max(from, r.fromM) < Math.min(to, r.toM);
+      });
+    }
+
+    function checkOverlap(from, to) {
+      const overlaps = findOverlaps(from, to);
+      const box = $('overlapGuard');
+      if (overlaps.length === 0) { box.classList.add('hidden'); $('allowOverlapCheck').checked = false; return []; }
+      $('overlapText').textContent = '🚫 डुप्लिकेट / ओव्हरलॅप चेनेज (' + $('fWorkType').value + '): ' +
+        overlaps.map(function (o) { return fmtChainage(o.fromM) + '→' + fmtChainage(o.toM); }).join(', ');
+      box.classList.remove('hidden');
+      return overlaps;
+    }
+
+    function saveRecord(continueNext) {
+      const project = $('projectInput').value.trim() || 'Default Road';
+      const fromM = Number($('fFrom').value), toM = Number($('fTo').value), lenM = Number($('fLength').value);
+      const widthM = Number($('fWidth').value) || 0, thickMm = Number($('fThickness').value) || 0;
+      const nos = Math.max(1, Number($('fNos').value) || 1), density = Number($('fDensity').value) || 0;
+      const workType = $('fWorkType').value, source = $('fSource').value;
+      const owner = $('fOwner').value.trim(), remarks = $('fRemarks').value.trim();
+
+      if (isNaN(fromM) || isNaN(toM) || fromM < 0 || toM <= fromM || lenM <= 0) {
+        showBanner('formMsg', 'वैध लांबी आणि Chainage (To > From, लांबी > 0) भरा.', 'err'); return;
+      }
+      const overlaps = findOverlaps(fromM, toM);
+      if (overlaps.length > 0 && !$('allowOverlapCheck').checked) {
+        showBanner('formMsg', 'ओव्हरलॅप चेनेज आहे! वरचा चेकबॉक्स टिक करा किंवा चेनेज सुधारा.', 'err'); return;
+      }
+      const areaSqm = widthM > 0 ? lenM * widthM * nos : 0;
+      const volCum = areaSqm > 0 && thickMm > 0 ? areaSqm * (thickMm / 1000) : 0;
+      const qtyMt = volCum > 0 && density > 0 ? volCum * density : 0;
+      const rec = {
+        id: editingId || ('RC_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6)),
+        savedAt: new Date().toISOString(), project, fromM: Number(fromM.toFixed(1)), toM: Number(toM.toFixed(1)),
+        lengthM: Number(lenM.toFixed(1)), rawGpsM: rawGpsDistanceM > 0 ? Number(rawGpsDistanceM.toFixed(1)) : null,
+        widthM, thickMm, nos, density: density || null, areaSqm: Number(areaSqm.toFixed(2)),
+        volCum: Number(volCum.toFixed(3)), qtyMt: Number(qtyMt.toFixed(2)), workType, source, owner, remarks,
+        overlapConfirmed: overlaps.length > 0,
+        startCoord: startCoord ? { lat: Number(startCoord.lat.toFixed(6)), lon: Number(startCoord.lon.toFixed(6)) } : null,
+        endCoord: lastAcceptedCoord ? { lat: Number(lastAcceptedCoord.lat.toFixed(6)), lon: Number(lastAcceptedCoord.lon.toFixed(6)) } : null,
+        checkpoints: checkpoints.slice(),
+      };
+      if (editingId) { const i = records.findIndex(r => r.id === editingId); if (i >= 0) records[i] = rec; editingId = null; }
+      else records.unshift(rec);
+      persistRecords(); savePrefs(); renderTable();
+
+      if (continueNext) {
+        const nextStart = rec.toM; resetCurrentRun();
+        startChainageM = nextStart; $('startChainageInput').value = nextStart.toFixed(1);
+        $('fFrom').value = nextStart.toFixed(1); $('fTo').value = nextStart.toFixed(1);
+        $('fLength').value = '0'; $('fRemarks').value = ''; updateHero(); recalcForm();
+        showBanner('formMsg', 'सेव्ह झाले! पुढील मोजणी ' + fmtChainage(nextStart) + ' पासून सुरू करा.', 'ok');
+        try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch {}
+      } else {
+        showBanner('formMsg', 'नोंद सेव्ह: ' + fmtChainage(rec.fromM) + ' → ' + fmtChainage(rec.toM) + ' (' + rec.lengthM + ' m).', 'ok');
+      }
+    }
+
+    function cancelEditOrClearForm() {
+      editingId = null; $('fFrom').value = startChainageM.toFixed(1); $('fTo').value = startChainageM.toFixed(1);
+      $('fLength').value = '0'; $('fThickness').value = ''; $('fDensity').value = ''; $('fNos').value = '1';
+      $('fRemarks').value = ''; $('allowOverlapCheck').checked = false; $('overlapGuard').classList.add('hidden');
+      $('lockBadge').textContent = 'अद्याप लॉक नाही'; $('lockBadge').className = 'badge';
+      showBanner('formMsg', ''); recalcForm();
+    }
+
+    function loadRecordForEdit(id) {
+      const r = records.find(x => x.id === id); if (!r) return;
+      editingId = r.id; $('projectInput').value = r.project || ''; $('fFrom').value = r.fromM; $('fTo').value = r.toM;
+      $('fLength').value = r.lengthM; $('fWidth').value = r.widthM || ''; $('fThickness').value = r.thickMm || '';
+      $('fNos').value = r.nos || 1; $('fDensity').value = r.density || ''; $('fWorkType').value = r.workType || 'DBM';
+      $('fSource').value = r.source || 'Manual / Demo'; $('fOwner').value = r.owner || ''; $('fRemarks').value = r.remarks || '';
+      rawGpsDistanceM = r.rawGpsM || 0;
+      $('lockBadge').textContent = 'एडिट: ' + fmtChainage(r.fromM) + ' → ' + fmtChainage(r.toM);
+      $('lockBadge').className = 'badge badge-primary tabular';
+      recalcForm(); try { $('measurementCard').scrollIntoView({ behavior: 'smooth' }); } catch {}
+    }
+
+    function requestDelete(id) {
+      if (pendingDeleteId === id) {
+        records = records.filter(r => r.id !== id); pendingDeleteId = null; persistRecords(); renderTable(); return;
+      }
+      pendingDeleteId = id; renderTable();
+    }
+
+    function cancelDelete() { pendingDeleteId = null; renderTable(); }
+
+    function refreshWorkFilter() {
+      const sel = $('filterWork'), cur = sel.value;
+      const types = Array.from(new Set(records.map(r => r.workType))).sort();
+      sel.innerHTML = '<option value="">सर्व काम प्रकार</option>' + types.map(t => '<option value="' + escapeHtml(t) + '">' + escapeHtml(t) + '</option>').join('');
+      if (types.indexOf(cur) >= 0) sel.value = cur;
+    }
+
+    function renderTable() {
+      refreshWorkFilter();
+      const fw = $('filterWork').value;
+      const list = fw ? records.filter(r => r.workType === fw) : records;
+      const totLen = list.reduce((a, r) => a + (Number(r.lengthM) || 0), 0);
+      const totArea = list.reduce((a, r) => a + (Number(r.areaSqm) || 0), 0);
+      const totVol = list.reduce((a, r) => a + (Number(r.volCum) || 0), 0);
+      const totMt = list.reduce((a, r) => a + (Number(r.qtyMt) || 0), 0);
+      $('totCount').textContent = list.length;
+      $('totLen').textContent = totLen.toFixed(1) + ' m (' + (totLen / 1000).toFixed(3) + ' km)';
+      $('totArea').textContent = totArea.toFixed(2) + ' Sq.m / ' + totVol.toFixed(3) + ' Cum' + (totMt > 0 ? ' / ' + totMt.toFixed(2) + ' MT' : '');
+      $('emptyState').classList.toggle('hidden', list.length > 0);
+      $('registerBody').innerHTML = list.map(function (r, i) {
+        const d = new Date(r.savedAt);
+        const dt = isNaN(d) ? r.savedAt : d.toLocaleString('en-IN', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
+        const dim = [r.workType, r.widthM ? 'W:' + r.widthM + 'm' : '', r.thickMm ? 'T:' + r.thickMm + 'mm' : '', r.nos > 1 ? '×' + r.nos : ''].filter(Boolean).join(' · ');
+        const qty = [r.areaSqm > 0 ? r.areaSqm.toFixed(2) + ' Sq.m' : '', r.volCum > 0 ? r.volCum.toFixed(3) + ' Cum' : '', r.qtyMt > 0 ? r.qtyMt.toFixed(2) + ' MT' : ''].filter(Boolean).join(' / ') || '—';
+        const actions = pendingDeleteId === r.id
+          ? '<button type="button" class="btn-sm btn-danger-solid" onclick="requestDelete(\'' + r.id + '\')">पक्कं डिलीट</button> <button type="button" class="btn-sm" onclick="cancelDelete()">रद्द</button>'
+          : '<button type="button" class="btn-sm" onclick="loadRecordForEdit(\'' + r.id + '\')">एडिट</button> <button type="button" class="btn-sm btn-danger" onclick="requestDelete(\'' + r.id + '\')">डिलीट</button>';
+        return '<tr><td class="tabular">' + (list.length - i) + '</td><td>' + escapeHtml(dt) + '</td>' +
+          '<td><strong>' + escapeHtml(r.project) + '</strong>' + (r.remarks ? '<div class="muted">' + escapeHtml(r.remarks) + '</div>' : '') + '</td>' +
+          '<td class="tabular"><strong>' + fmtChainage(r.fromM) + ' → ' + fmtChainage(r.toM) + '</strong>' + (r.overlapConfirmed ? ' ⚠' : '') + '</td>' +
+          '<td class="tabular"><strong>' + r.lengthM.toFixed(1) + ' m</strong><div class="muted">' + (r.lengthM / 1000).toFixed(3) + ' km</div></td>' +
+          '<td class="tabular">' + escapeHtml(dim) + '</td><td class="tabular">' + escapeHtml(qty) + '</td>' +
+          '<td><span class="badge">' + escapeHtml(r.source) + '</span>' + (r.owner ? '<div class="muted">' + escapeHtml(r.owner) + '</div>' : '') + '</td>' +
+          '<td class="no-print" style="white-space:nowrap;">' + actions + '</td></tr>';
+      }).join('');
+    }
+
+    function copyWhatsappSummary() {
+      if (records.length === 0) { showBanner('formMsg', 'कॉपी करण्यासाठी किमान एक नोंद सेव्ह करा.', 'warn'); return; }
+      const lines = ['*JAGSONS — रस्ता चेनेज व मोजणी सारांश*'];
+      let totLen = 0, totArea = 0, totVol = 0, totMt = 0;
+      records.slice().reverse().forEach(function (r, idx) {
+        totLen += Number(r.lengthM) || 0; totArea += Number(r.areaSqm) || 0; totVol += Number(r.volCum) || 0; totMt += Number(r.qtyMt) || 0;
+        const dim = [r.workType, r.widthM ? 'W=' + r.widthM + 'm' : '', r.thickMm ? 'T=' + r.thickMm + 'mm' : ''].filter(Boolean).join(', ');
+        const qty = [r.areaSqm ? r.areaSqm + ' Sq.m' : '', r.volCum ? r.volCum + ' Cum' : '', r.qtyMt ? r.qtyMt + ' MT [VERIFY]' : ''].filter(Boolean).join(' | ');
+        lines.push((idx + 1) + '. ' + r.project + ' | ' + fmtChainage(r.fromM) + '→' + fmtChainage(r.toM) + ' = ' + r.lengthM + 'm (' + (r.lengthM / 1000).toFixed(3) + 'km) | ' + dim + (qty ? ' | ' + qty : '') + ' [' + r.source + ']' + (r.remarks ? ' - ' + r.remarks : ''));
+      });
+      lines.push('---');
+      lines.push('*एकूण:* ' + totLen.toFixed(1) + 'm (' + (totLen / 1000).toFixed(3) + 'km) | ' + totArea.toFixed(2) + ' Sq.m | ' + totVol.toFixed(3) + ' Cum' + (totMt > 0 ? ' | ' + totMt.toFixed(2) + ' MT [VERIFY]' : ''));
+      const text = lines.join('\n');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showBanner('formMsg', 'WhatsApp सारांश कॉपी झाला!', 'ok')).catch(() => showCopyBox(text));
+      } else showCopyBox(text);
+    }
+
+    function showCopyBox(text) { $('copyTextarea').value = text; $('copyBox').classList.remove('hidden'); try { $('copyTextarea').select(); } catch {} }
+
+    function csvCell(v) {
+      let s = String(v == null ? '' : v);
+      if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+      return '"' + s.replace(/"/g, '""') + '"';
+    }
+
+    function exportCSV() {
+      if (records.length === 0) { showBanner('formMsg', 'CSV साठी किमान एक नोंद सेव्ह करा.', 'warn'); return; }
+      const headers = ['DateTime','Project','WorkType','ChainageFrom_m','ChainageTo_m','ChainageFrom','ChainageTo','Length_m','Length_km','RawGPS_m','Width_m','Thickness_mm','Nos','Area_Sqm','Volume_Cum','Density','Est_Qty_MT','Source','Engineer','Remarks','OverlapConfirmed','StartLat','StartLon','EndLat','EndLon','Checkpoints'];
+      const rows = records.slice().reverse().map(function (r) {
+        return [
+          r.savedAt, r.project, r.workType, r.fromM, r.toM, fmtChainage(r.fromM), fmtChainage(r.toM),
+          r.lengthM, (r.lengthM / 1000).toFixed(3), r.rawGpsM != null ? r.rawGpsM : '', r.widthM || '', r.thickMm || '', r.nos || 1,
+          r.areaSqm || '', r.volCum || '', r.density || '', r.qtyMt || '', r.source, r.owner || '', r.remarks || '',
+          r.overlapConfirmed ? 'YES' : 'NO',
+          r.startCoord ? r.startCoord.lat : '', r.startCoord ? r.startCoord.lon : '',
+          r.endCoord ? r.endCoord.lat : '', r.endCoord ? r.endCoord.lon : '',
+          (r.checkpoints || []).map(c => fmtChainage(c.chainage) + ':' + c.label).join(' | ')
+        ].map(csvCell).join(',');
+      });
+      downloadBlob('\uFEFF' + [headers.map(csvCell).join(',')].concat(rows).join('\r\n'), 'text/csv;charset=utf-8;', new Date().toISOString().slice(0, 10) + '_Jagsons_Road_Chainage.csv');
+    }
+
+    function exportJSON() {
+      downloadBlob(JSON.stringify({ version: 1, exportedAt: new Date().toISOString(), records }, null, 2), 'application/json', new Date().toISOString().slice(0, 10) + '_Jagsons_Road_Chainage_Backup.json');
+    }
+
+    function importJSON(ev) {
+      const file = ev.target.files && ev.target.files[0]; if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function () {
+        try {
+          const parsed = JSON.parse(String(reader.result));
+          const list = Array.isArray(parsed) ? parsed : parsed.records;
+          if (!Array.isArray(list)) throw new Error('Invalid');
+          const valid = list.filter(r => r && typeof r.id === 'string' && Number.isFinite(r.fromM) && r.fromM >= 0 && Number.isFinite(r.toM) && r.toM > r.fromM && Number.isFinite(r.lengthM) && r.lengthM > 0 && (!Number.isFinite(r.areaSqm) || r.areaSqm >= 0) && (!Number.isFinite(r.volCum) || r.volCum >= 0));
+          const seen = new Set(records.map(r => r.id)); let added = 0;
+          valid.forEach(r => { if (!seen.has(r.id)) { records.push(r); added++; } });
+          records.sort((a, b) => new Date(b.savedAt) - new Date(a.savedAt));
+          persistRecords(); renderTable();
+          showBanner('formMsg', added + ' नवीन नोंदी Restore झाल्या.', 'ok');
+        } catch { showBanner('formMsg', 'चुकीची Backup JSON फाईल!', 'err'); }
+        ev.target.value = '';
+      };
+      reader.readAsText(file);
+    }
+
+    function downloadBlob(content, mime, filename) {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = filename;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    checkStorage(); loadState(); setMode(mode); renderTable(); recalcForm();
+  </script>
+</body>
+</html>
