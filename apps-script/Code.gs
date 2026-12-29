@@ -17,6 +17,115 @@ function doGet() {
     .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL)
     .addMetaTag('viewport','width=device-width, initial-scale=1, maximum-scale=1');
 }
+
+function jsonOut_(obj){
+  return ContentService.createTextOutput(JSON.stringify(obj))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+function verifyPinUser_(pin){
+  const p=String(pin||'').trim();
+  if(!p) throw new Error('PIN required');
+  const users=rows_(APP.SHEETS.USERS);
+  const u=users.find(x=>truthy_(x.Active) && String(x.PIN||'').trim()===p);
+  if(!u) throw new Error('Invalid or inactive PIN');
+  return {id:u.UserID,name:u.Name||'User',role:u.Role||'SITE_ENGINEER'};
+}
+
+function hasClientRef_(sheetName, clientRef){
+  if(!clientRef) return false;
+  const tag='[Ref:'+clientRef+']';
+  const rows=rows_(sheetName);
+  return rows.some(r=>String(r.Remarks||'').indexOf(tag)>=0);
+}
+
+function doPost(e){
+  try{
+    const raw=e&&e.postData&&e.postData.contents?e.postData.contents:'{}';
+    const body=JSON.parse(raw);
+    const action=String(body.action||'').trim();
+    const apiUser=verifyPinUser_(body.pin);
+
+    if(action==='projects'){
+      const projects=getProjects().map(p=>({id:p.id,name:p.name,code:p.code||'',status:p.status||'ACTIVE'}));
+      return jsonOut_({ok:true,user:{name:apiUser.name,role:apiUser.role},projects});
+    }
+
+    if(action==='saveChainageDPR' || action==='saveChainageMB'){
+      const rec=body.record||{};
+      const projectId=String(body.projectId||'').trim();
+      require_(projectId,'Project required');
+      const clientRef=String(rec.id||'').trim();
+      const targetSheet=action==='saveChainageDPR'?APP.SHEETS.DPR:APP.SHEETS.MEASUREMENTS;
+      if(clientRef && hasClientRef_(targetSheet,clientRef)){
+        return jsonOut_({ok:true,duplicate:true,message:'Already synced to '+targetSheet});
+      }
+      const chFrom=String(rec.chainageFrom||'').trim();
+      const chTo=String(rec.chainageTo||'').trim();
+      const lenM=num_(rec.lengthM);
+      const widthM=num_(rec.widthM);
+      const thickMm=num_(rec.thickMm);
+      const nos=Math.max(1,num_(rec.nos)||1);
+      require_(lenM>0,'Length must be > 0');
+
+      const refTag=clientRef?(' [Ref:'+clientRef+']'):'';
+      const srcTag=rec.source?(' [Src:'+rec.source+']'):'';
+      const userTag=' [By:'+apiUser.name+']';
+      const overlapTag=rec.overlapConfirmed?' [OVERLAP_CONFIRMED]':'';
+      const remarks=((rec.remarks||'')+srcTag+overlapTag+userTag+refTag).trim();
+      const dateVal=rec.date||dateStr_(new Date());
+
+      if(action==='saveChainageDPR'){
+        const dprUnit=(widthM>0 && thickMm>0)?'Cum':(widthM>0?'Sqm':'Mtr');
+        const effLen=lenM*nos;
+        const res=saveDPR({
+          date:dateVal,
+          projectId,
+          location:rec.project||'',
+          chainageFrom:chFrom,
+          chainageTo:chTo,
+          length:effLen,
+          width:widthM,
+          thicknessMM:thickMm,
+          quantity:effLen,
+          unit:dprUnit,
+          workItem:rec.workType||'Road Work',
+          workDescription:(rec.workType||'Road Work')+' ('+chFrom+' → '+chTo+')',
+          engineer:rec.owner||apiUser.name,
+          remarks
+        });
+        audit_('SYNC_DPR','DPR',res.id,apiUser.name+' · '+chFrom+'->'+chTo);
+        return jsonOut_({ok:true,id:res.id,sheet:'DPR',quantity:res.quantity,unit:dprUnit,message:'DPR मध्ये सेव्ह झाले ('+res.id+')'});
+      }
+
+      const mbType=(widthM>0 && thickMm>0)?'VOLUME':(widthM>0?'AREA':'LENGTH');
+      const mbUnit=mbType==='VOLUME'?'Cum':(mbType==='AREA'?'Sqm':'Mtr');
+      const res=saveMeasurement({
+        date:dateVal,
+        projectId,
+        mbNo:body.mbNo||'',
+        boqItem:rec.workType||'Road Work',
+        description:(rec.workType||'Road Work')+' ('+chFrom+' → '+chTo+')',
+        chainageFrom:chFrom,
+        chainageTo:chTo,
+        measurementType:mbType,
+        length:lenM,
+        width:widthM,
+        height:thickMm>0?(thickMm/1000):0,
+        nos,
+        unit:mbUnit,
+        engineer:rec.owner||apiUser.name,
+        remarks
+      });
+      audit_('SYNC_MB','MEASUREMENT',res.id,apiUser.name+' · '+chFrom+'->'+chTo);
+      return jsonOut_({ok:true,id:res.id,sheet:'Measurements',quantity:res.quantity,unit:mbUnit,message:'Measurements/MB मध्ये सेव्ह झाले ('+res.id+')'});
+    }
+
+    return jsonOut_({ok:false,error:'Unknown action: '+action});
+  }catch(err){
+    return jsonOut_({ok:false,error:err&&err.message?err.message:String(err)});
+  }
+}
 function setupJagsonsSmartSite(){
   const ss=SpreadsheetApp.getActiveSpreadsheet();
   const defs={};

@@ -396,6 +396,34 @@
       </div>
     </div>
 
+    <div class="card no-print" id="sheetSyncCard">
+      <div class="header" style="padding-bottom:8px;">
+        <div>
+          <h2>☁️ Google Sheet सिंक (DPR &amp; Measurement / MB)</h2>
+          <div class="muted">Users शीटमधील PIN टाका → Projects लोड करा → खालील नोंदीवरील <strong>→ DPR</strong> किंवा <strong>→ MB</strong> दाबा.</div>
+        </div>
+        <span id="syncStatusBadge" class="badge">जोडलेले नाही</span>
+      </div>
+      <div class="grid-3">
+        <label class="field">वापरकर्ता PIN (Users शीट)
+          <input id="syncPin" type="password" inputmode="numeric" placeholder="तुमचा PIN (उदा. 4 अंकी)" autocomplete="off" />
+        </label>
+        <label class="field">Google Sheet Project
+          <select id="syncProject">
+            <option value="">आधी Projects लोड करा</option>
+          </select>
+        </label>
+        <label class="field">MB No (ऐच्छिक — MB साठी)
+          <input id="syncMbNo" type="text" placeholder="उदा. MB-01" />
+        </label>
+      </div>
+      <div class="row">
+        <button type="button" class="btn-primary" id="btnLoadProjects" onclick="loadSheetProjects()">🔄 Projects लोड करा</button>
+        <span class="muted" id="syncUserInfo">PIN मोबाईलमध्ये सेव्ह होत नाही (सुरक्षेसाठी).</span>
+      </div>
+      <div id="syncMsg" class="banner hidden"></div>
+    </div>
+
     <div class="card">
       <div class="header" style="padding-bottom:8px;">
         <h2>📋 सेव्ह केलेल्या रस्ता मोजण्या (Register)</h2>
@@ -442,6 +470,7 @@
     </div>
   </div>
 
+  <script src="./config.js"></script>
   <script>
     const STORAGE_KEY = 'jagsons_road_chainage_records_v1';
     const PREFS_KEY = 'jagsons_road_chainage_prefs_v1';
@@ -989,17 +1018,128 @@
         const dt = isNaN(d) ? r.savedAt : d.toLocaleString('en-IN', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
         const dim = [r.workType, r.widthM ? 'W:' + r.widthM + 'm' : '', r.thickMm ? 'T:' + r.thickMm + 'mm' : '', r.nos > 1 ? '×' + r.nos : ''].filter(Boolean).join(' · ');
         const qty = [r.areaSqm > 0 ? r.areaSqm.toFixed(2) + ' Sq.m' : '', r.volCum > 0 ? r.volCum.toFixed(3) + ' Cum' : '', r.qtyMt > 0 ? r.qtyMt.toFixed(2) + ' MT' : ''].filter(Boolean).join(' / ') || '—';
+        const syncBadges = (r.syncedDprId ? ' <span class="badge badge-ok" title="' + escapeHtml(r.syncedDprId) + '">✓ DPR</span>' : '') +
+                           (r.syncedMbId ? ' <span class="badge badge-ok" title="' + escapeHtml(r.syncedMbId) + '">✓ MB</span>' : '');
+        const dprBtn = r.syncedDprId
+          ? ''
+          : '<button type="button" class="btn-sm btn-green" onclick="syncRecordToSheet(\'' + r.id + '\',\'DPR\')">→ DPR</button> ';
+        const mbBtn = r.syncedMbId
+          ? ''
+          : '<button type="button" class="btn-sm btn-primary" onclick="syncRecordToSheet(\'' + r.id + '\',\'MB\')">→ MB</button> ';
         const actions = pendingDeleteId === r.id
           ? '<button type="button" class="btn-sm btn-danger-solid" onclick="requestDelete(\'' + r.id + '\')">पक्कं डिलीट</button> <button type="button" class="btn-sm" onclick="cancelDelete()">रद्द</button>'
-          : '<button type="button" class="btn-sm" onclick="loadRecordForEdit(\'' + r.id + '\')">एडिट</button> <button type="button" class="btn-sm btn-danger" onclick="requestDelete(\'' + r.id + '\')">डिलीट</button>';
+          : dprBtn + mbBtn + '<button type="button" class="btn-sm" onclick="loadRecordForEdit(\'' + r.id + '\')">एडिट</button> <button type="button" class="btn-sm btn-danger" onclick="requestDelete(\'' + r.id + '\')">डिलीट</button>';
         return '<tr><td class="tabular">' + (list.length - i) + '</td><td>' + escapeHtml(dt) + '</td>' +
-          '<td><strong>' + escapeHtml(r.project) + '</strong>' + (r.remarks ? '<div class="muted">' + escapeHtml(r.remarks) + '</div>' : '') + '</td>' +
+          '<td><strong>' + escapeHtml(r.project) + '</strong>' + syncBadges + (r.remarks ? '<div class="muted">' + escapeHtml(r.remarks) + '</div>' : '') + '</td>' +
           '<td class="tabular"><strong>' + fmtChainage(r.fromM) + ' → ' + fmtChainage(r.toM) + '</strong>' + (r.overlapConfirmed ? ' ⚠' : '') + '</td>' +
           '<td class="tabular"><strong>' + r.lengthM.toFixed(1) + ' m</strong><div class="muted">' + (r.lengthM / 1000).toFixed(3) + ' km</div></td>' +
           '<td class="tabular">' + escapeHtml(dim) + '</td><td class="tabular">' + escapeHtml(qty) + '</td>' +
           '<td><span class="badge">' + escapeHtml(r.source) + '</span>' + (r.owner ? '<div class="muted">' + escapeHtml(r.owner) + '</div>' : '') + '</td>' +
           '<td class="no-print" style="white-space:nowrap;">' + actions + '</td></tr>';
       }).join('');
+    }
+
+    let syncInFlight = false;
+
+    function getAppUrl() {
+      const u = String(window.JAGSONS_APP_URL || '').trim();
+      return u.includes('/exec') ? u : '';
+    }
+
+    async function postToSheet(payload) {
+      const url = getAppUrl();
+      if (!url) throw new Error('docs/config.js मध्ये JAGSONS_APP_URL (/exec) नाही.');
+      // text/plain avoids CORS preflight OPTIONS which Apps Script does not answer
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload),
+      });
+      const text = await res.text();
+      let data;
+      try { data = JSON.parse(text); }
+      catch {
+        throw new Error('Apps Script ने JSON पाठवला नाही. नवीन Code.gs पेस्ट करून New Version Deploy करा.');
+      }
+      if (!data.ok) throw new Error(data.error || 'Sheet सिंक अयशस्वी');
+      return data;
+    }
+
+    async function loadSheetProjects() {
+      const pin = $('syncPin').value.trim();
+      if (!pin) { showBanner('syncMsg', 'कृपया Users शीटमधील तुमचा PIN टाका.', 'warn'); return; }
+      $('btnLoadProjects').disabled = true;
+      showBanner('syncMsg', 'Projects लोड होत आहेत...', 'info');
+      try {
+        const data = await postToSheet({ action: 'projects', pin: pin });
+        const sel = $('syncProject');
+        sel.innerHTML = (data.projects || []).length
+          ? '<option value="">-- Project निवडा --</option>' + data.projects.map(function (p) {
+              return '<option value="' + escapeHtml(p.id) + '">' + escapeHtml(p.name) + (p.code ? ' (' + escapeHtml(p.code) + ')' : '') + '</option>';
+            }).join('')
+          : '<option value="">कोणताही Project नाही</option>';
+        $('syncStatusBadge').textContent = 'जोडले: ' + (data.user ? data.user.name : 'OK');
+        $('syncStatusBadge').className = 'badge badge-ok';
+        $('syncUserInfo').textContent = (data.user ? data.user.name + ' (' + data.user.role + ') · ' : '') + (data.projects || []).length + ' Projects लोड झाले.';
+        showBanner('syncMsg', 'यशस्वी! आता Project निवडा आणि नोंदीवरील → DPR किंवा → MB दाबा.', 'ok');
+      } catch (err) {
+        $('syncStatusBadge').textContent = 'त्रुटी';
+        $('syncStatusBadge').className = 'badge badge-err';
+        showBanner('syncMsg', err.message || String(err), 'err');
+      } finally {
+        $('btnLoadProjects').disabled = false;
+      }
+    }
+
+    async function syncRecordToSheet(id, target) {
+      if (syncInFlight) return;
+      const r = records.find(function (x) { return x.id === id; });
+      if (!r) return;
+      const pin = $('syncPin').value.trim();
+      const projectId = $('syncProject').value;
+      if (!pin || !projectId) {
+        showBanner('syncMsg', 'आधी वर PIN टाका, “Projects लोड करा” दाबा आणि Project निवडा.', 'warn');
+        try { $('sheetSyncCard').scrollIntoView({ behavior: 'smooth' }); } catch {}
+        return;
+      }
+      syncInFlight = true;
+      showBanner('syncMsg', fmtChainage(r.fromM) + '→' + fmtChainage(r.toM) + ' ' + target + ' मध्ये पाठवत आहे...', 'info');
+      try {
+        const action = target === 'DPR' ? 'saveChainageDPR' : 'saveChainageMB';
+        const data = await postToSheet({
+          action: action,
+          pin: pin,
+          projectId: projectId,
+          mbNo: $('syncMbNo').value.trim(),
+          record: {
+            id: r.id,
+            date: (r.savedAt || '').slice(0, 10),
+            project: r.project,
+            chainageFrom: fmtChainage(r.fromM),
+            chainageTo: fmtChainage(r.toM),
+            lengthM: r.lengthM,
+            widthM: r.widthM || 0,
+            thickMm: r.thickMm || 0,
+            nos: r.nos || 1,
+            workType: r.workType,
+            source: r.source,
+            owner: r.owner || '',
+            remarks: r.remarks || '',
+            overlapConfirmed: !!r.overlapConfirmed,
+          },
+        });
+        if (target === 'DPR') r.syncedDprId = data.id || 'SYNCED';
+        else r.syncedMbId = data.id || 'SYNCED';
+        persistRecords();
+        renderTable();
+        showBanner('syncMsg', data.duplicate
+          ? 'ही नोंद आधीच Google Sheet (' + target + ') मध्ये सेव्ह होती.'
+          : '✅ ' + (data.message || ('Google Sheet ' + target + ' मध्ये सेव्ह झाले!')), 'ok');
+      } catch (err) {
+        showBanner('syncMsg', 'सिंक अयशस्वी (तुमची मोबाईल नोंद सुरक्षित आहे): ' + (err.message || String(err)), 'err');
+      } finally {
+        syncInFlight = false;
+      }
     }
 
     function copyWhatsappSummary() {
